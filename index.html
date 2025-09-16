@@ -241,9 +241,33 @@
 			background-repeat: no-repeat;
 			background-position: center;
 			cursor: pointer;
-			transition: transform 1s ease, opacity 1s ease;
+			transition: transform 1s ease;
 			display: block;
 			user-select: none;
+			position: relative;
+		}
+
+		.logo-layer,
+		.paw-layer {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-size: contain;
+			background-repeat: no-repeat;
+			background-position: center;
+			transition: opacity 0.3s ease;
+		}
+
+		.logo-layer {
+			background-image: url('https://raw.githubusercontent.com/Lysevych/Lysevych/main/Studio-WildFox-space-logo.webp');
+			opacity: 1;
+		}
+
+		.paw-layer {
+			background-image: url('https://raw.githubusercontent.com/Lysevych/Lysevych/main/Paw-print.svg');
+			opacity: 0;
 		}
 
 		.top-right-image:hover {
@@ -313,8 +337,11 @@
 	</div>
 	<a href="https://Studio.WildFox.space/" aria-label="Studijos Žurnalas" rel="me noopener noreferrer">
 		<main class="top-right-tooltip">
-			<div class="top-right-image" style="background-image: url('https://raw.githubusercontent.com/Lysevych/Lysevych/main/Studio-WildFox-space-logo.webp');"></div>
-			<div class="tooltip-text-top-right" id="tooltip-top-right">Studijos Žurnalas</div>
+			<div class="top-right-image">
+				<div class="logo-layer"></div>
+				<div class="paw-layer"></div>
+			</div>
+			<div class="tooltip-text-top-right" id="tooltip-top-right">Studio Žournal</div>
 		</main>
 	</a>
 
@@ -403,22 +430,19 @@
 		};
 
 		function performFadeSequence() {
-			const logoElement = document.querySelector('.top-right-image');
-			if (!logoElement) return;
-			const originalBg = `url('https://raw.githubusercontent.com/Lysevych/Lysevych/main/Studio-WildFox-space-logo.webp')`;
-			const pawBg = `url('${fadeConfig.pawImageUrl}')`;
-			logoElement.style.opacity = '0';
+			const logoLayer = document.querySelector('.logo-layer');
+			const pawLayer = document.querySelector('.paw-layer');
+			if (!logoLayer || !pawLayer) return;
+			logoLayer.style.opacity = '0';
 			setTimeout(() => {
-				logoElement.style.backgroundImage = pawBg;
-				logoElement.style.opacity = '1';
+				pawLayer.style.opacity = '1';
 				setTimeout(() => {
-					logoElement.style.opacity = '0';
+					pawLayer.style.opacity = '0';
 					setTimeout(() => {
-						logoElement.style.backgroundImage = originalBg;
-						logoElement.style.opacity = '1';
-					}, fadeConfig.fadeDuration);
+						logoLayer.style.opacity = '1';
+					}, 300);
 				}, fadeConfig.pawShowDuration);
-			}, fadeConfig.fadeDuration);
+			}, 300);
 		}
 
 		function startLogoFadeAnimation() {
@@ -426,10 +450,11 @@
 			pawImage.onload = () => {
 				setTimeout(() => {
 					performFadeSequence();
-					setInterval(() => {
-						performFadeSequence();
-					}, fadeConfig.cycleInterval);
+					setInterval(performFadeSequence, fadeConfig.cycleInterval);
 				}, fadeConfig.startDelay);
+			};
+			pawImage.onerror = () => {
+				console.warn('Unable to upload the “paw”');
 			};
 			pawImage.src = fadeConfig.pawImageUrl;
 		}
