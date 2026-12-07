@@ -272,16 +272,49 @@
 			background-size: contain;
 			background-repeat: no-repeat;
 			background-position: center;
-			transition: opacity 0.3s ease;
+			will-change: transform, opacity, filter;
+			animation: 7s cubic-bezier(0.4, 0, 0.2, 1) 3s infinite both;
 		}
 
 		.logo-layer {
-			background-image: url('/img/berguvo.png');
-			opacity: 1;
+			background-image: url('/img/berguvo.svg');
+			animation-name: logo-swap;
 		}
 
 		.paw-layer {
 			background-image: url('/img/paw.svg');
+			background-size: 80%;
+			opacity: 0;
+			animation-name: paw-swap;
+		}
+
+		/* Every 7 s the logo gently blurs away and the paw pops in, then they swap back. */
+		@keyframes logo-swap {
+			0%, 60% { opacity: 1; transform: scale(1); filter: blur(0); }
+			67% { opacity: 0; transform: scale(0.5); filter: blur(6px); }
+			86% { opacity: 0; transform: scale(0.5); filter: blur(6px); }
+			94% { opacity: 1; transform: scale(1.08); filter: blur(0); }
+			100% { opacity: 1; transform: scale(1); filter: blur(0); }
+		}
+
+		@keyframes paw-swap {
+			0%, 63% { opacity: 0; transform: scale(0.5) rotate(-25deg); filter: blur(6px); }
+			71% { opacity: 1; transform: scale(1.12) rotate(6deg); filter: blur(0); }
+			75% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+			81% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+			89%, 100% { opacity: 0; transform: scale(0.5) rotate(20deg); filter: blur(6px); }
+		}
+
+		/* While pointed at or focused, show the logo still. */
+		.top-right-tooltip:hover .logo-layer,
+		.top-right-tooltip:focus-visible .logo-layer {
+			animation: none;
+			opacity: 1;
+		}
+
+		.top-right-tooltip:hover .paw-layer,
+		.top-right-tooltip:focus-visible .paw-layer {
+			animation: none;
 			opacity: 0;
 		}
 
@@ -334,6 +367,7 @@
 		@media (prefers-reduced-motion: reduce) {
 			* {
 				transition: none !important;
+				animation: none !important;
 			}
 
 			.center-image:hover,
@@ -449,43 +483,6 @@
 			});
 		});
 
-		// Logo / paw alternation in the top-right corner.
-		const fadeConfig = {
-			startDelay: 3000,
-			pawShowDuration: 1000,
-			cycleInterval: 5000,
-			pawImageUrl: '/img/paw.svg'
-		};
-
-		function performFadeSequence() {
-			const logoLayer = document.querySelector('.logo-layer');
-			const pawLayer = document.querySelector('.paw-layer');
-			if (!logoLayer || !pawLayer) return;
-			logoLayer.style.opacity = '0';
-			setTimeout(() => {
-				pawLayer.style.opacity = '1';
-				setTimeout(() => {
-					pawLayer.style.opacity = '0';
-					setTimeout(() => {
-						logoLayer.style.opacity = '1';
-					}, 300);
-				}, fadeConfig.pawShowDuration);
-			}, 300);
-		}
-
-		function startLogoFadeAnimation() {
-			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-			const pawImage = new Image();
-			pawImage.onload = () => {
-				setTimeout(() => {
-					performFadeSequence();
-					setInterval(performFadeSequence, fadeConfig.cycleInterval);
-				}, fadeConfig.startDelay);
-			};
-			pawImage.onerror = () => console.warn('Unable to load the paw image');
-			pawImage.src = fadeConfig.pawImageUrl;
-		}
-		startLogoFadeAnimation();
 	</script>
 </body>
 
