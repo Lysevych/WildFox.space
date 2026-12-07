@@ -5,6 +5,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="robots" content="noindex">
+	<meta name="theme-color" content="#999999">
 	<title>Page not found on WildFox.space</title>
 	<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 	<style>
@@ -131,6 +132,37 @@
 
 			.bottom-image:hover {
 				transform: none;
+			}
+		}
+		html {
+			-webkit-tap-highlight-color: transparent;
+			-webkit-text-size-adjust: 100%;
+			touch-action: manipulation;
+		}
+
+		img,
+		a {
+			-webkit-touch-callout: none;
+		}
+
+		@media (orientation: portrait) {
+			.main-image {
+				width: min(85vw, 700px);
+			}
+		}
+
+		@media (hover: none) {
+			.image-box:hover {
+				transform: translate(-50%, -50%);
+			}
+
+			.bottom-image:hover {
+				transform: none;
+			}
+
+			.bottom-image:active {
+				transform: scale(0.94);
+				transition-duration: 0.15s;
 			}
 		}
 	</style>

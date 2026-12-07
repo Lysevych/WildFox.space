@@ -111,7 +111,8 @@
 			top: 40%;
 			left: 50%;
 			transform: translate(-50%, -50%);
-			width: clamp(250px, 30vw, 30vw);
+			width: min(max(250px, 30vw), 55vh);
+			width: min(max(250px, 30vw), 55dvh);
 			display: inline-block;
 			z-index: 100;
 		}
@@ -374,6 +375,65 @@
 			.bottom-images img:hover,
 			.top-right-image:hover {
 				transform: none;
+			}
+		}
+		/* Phones and tablets */
+		html {
+			-webkit-tap-highlight-color: transparent;
+			-webkit-text-size-adjust: 100%;
+			touch-action: manipulation;
+		}
+
+		img,
+		a {
+			-webkit-touch-callout: none;
+		}
+
+		/* Taller-than-wide screens (phones, iPad upright): a bigger logo. */
+		@media (orientation: portrait) {
+			.tooltip {
+				width: min(max(250px, 50vw), 520px, 50dvh);
+			}
+		}
+
+		/* Phones on their side: keep everything clear of each other. */
+		@media (orientation: landscape) and (max-height: 500px) {
+			.tooltip {
+				top: 42%;
+				width: min(max(250px, 30vw), 45vh);
+				width: min(max(250px, 30vw), 45dvh);
+			}
+
+			.social-container,
+			.bottom-images {
+				bottom: 14px;
+			}
+
+			.bottom-images {
+				width: 70px;
+				height: 70px;
+			}
+
+			.tooltip-text-main {
+				top: 80%;
+			}
+		}
+
+		/* Touch screens have no real hover: no stuck zoom after a tap. */
+		@media (hover: none) {
+			.center-image:hover,
+			.social-icon:hover,
+			.top-right-image:hover,
+			.bottom-images img:hover {
+				transform: none;
+			}
+
+			.center-image:active,
+			.social-icon:active,
+			.top-right-image:active,
+			.bottom-images img:active {
+				transform: scale(0.94);
+				transition-duration: 0.15s;
 			}
 		}
 	</style>
