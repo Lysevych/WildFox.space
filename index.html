@@ -6,24 +6,28 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>WildFox</title>
 	<meta name="theme-color" content="#ffffff" />
-	<meta name="description" content="WildFox – family website" />
-	<meta name="keywords" content="Lysevych, WildFox, WildFoxFamily, WildFoxEyes, Maryna Lysevych, Lysevych Oleksandr" />
+	<meta name="description" content="WildFox – family website of Maryna Lysevych and Lysevych Oleksandr, makers of Berguvo, a calm, private budgeting app for Mac, iPhone and iPad." />
 	<meta name="author" content="Lysevych Oleksandr" />
 	<meta name="copyright" content="© 2015–2026 Maryna Lysevych & Lysevych Oleksandr">
 	<meta name="robots" content="index, follow" />
 
 	<meta property="og:title" content="WildFox" />
 	<meta property="og:description" content="WildFox – family website" />
-	<meta property="og:image" content="https://raw.githubusercontent.com/Lysevych/Lysevych/main/WildFox-logo.webp" />
-	<meta property="og:url" content="https://WildFox.space/" />
+	<meta property="og:image" content="https://wildfox.space/img/og-image.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="WildFox family logo" />
+	<meta property="og:url" content="https://wildfox.space/" />
 	<meta property="og:type" content="website" />
+	<meta name="twitter:card" content="summary_large_image" />
 
-	<link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/Lysevych/Lysevych/main/FavIcon-WildFox.ico" />
-	<link rel="icon" type="image/png" sizes="96x96" href="https://raw.githubusercontent.com/Lysevych/Lysevych/main/FavIcon-96x96-WildFox.png" />
-	<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/Lysevych/Lysevych/main/Apple-Touch-Icon-WildFox.png" />
-	<link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/Lysevych/Lysevych/main/Android-Chrome-192x192-WildFox.png" />
-	<link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/Lysevych/Lysevych/main/Android-Chrome-512x512-WildFox.png" />
-	<link rel="canonical" href="https://WildFox.space/" />
+	<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+	<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png" />
+	<link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+	<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png" />
+	<link rel="icon" type="image/png" sizes="512x512" href="/img/icon-512.png" />
+	<link rel="canonical" href="https://wildfox.space/" />
+	<link rel="preload" as="image" href="/img/logo.webp" />
 
 	<script type="application/ld+json">
 		{
@@ -31,8 +35,7 @@
 			"@graph": [{
 					"@type": "Person",
 					"name": "Maryna Lysevych",
-					"url": "https://WildFox.space/",
-					"image": "https://raw.githubusercontent.com/Lysevych/Lysevych/main/Maryna-Lysevych.webp",
+					"url": "https://wildfox.space/",
 					"sameAs": [
 						"https://Maryna.Lysevych.net/",
 						"https://facebook.com/Marina.Dikaya/",
@@ -44,15 +47,28 @@
 				{
 					"@type": "Person",
 					"name": "Lysevych Oleksandr",
-					"url": "https://WildFox.space/",
-					"image": "https://raw.githubusercontent.com/Lysevych/Lysevych/main/Android-Chrome-192x192-Lysevych.png",
+					"url": "https://lysevych.net/",
+					"image": "https://lysevych.net/img/icon-512.png",
 					"sameAs": [
-						"https://Lysevych.net/",
+						"https://lysevych.net/",
 						"https://facebook.com/Lysevych/",
 						"https://instagram.com/Lysevych.Oleksandr/",
+						"https://instagram.com/WildFoxEyes/",
 						"https://linkedin.com/in/LysevychOleksandr/"
 					],
 					"description": "Co-founder of WildFox."
+				},
+				{
+					"@type": "SoftwareApplication",
+					"name": "Berguvo",
+					"url": "https://berguvo.com/",
+					"applicationCategory": "FinanceApplication",
+					"operatingSystem": "macOS, iOS, iPadOS",
+					"author": {
+						"@type": "Person",
+						"name": "Lysevych Oleksandr",
+						"url": "https://lysevych.net/"
+					}
 				}
 			]
 		}
@@ -64,7 +80,8 @@
 			margin: 0;
 			padding: 0;
 			height: 100vh;
-			width: 100vw;
+			height: 100dvh;
+			width: 100%;
 			background-color: white;
 			display: flex;
 			justify-content: center;
@@ -73,12 +90,20 @@
 			font-family: Helvetica, Arial, Sans-serif;
 			user-select: none;
 			-webkit-user-select: none;
-			-moz-user-select: none;
-			-ms-user-select: none;
 		}
 
 		* {
 			-webkit-user-drag: none;
+		}
+
+		a:focus {
+			outline: none;
+		}
+
+		a:focus-visible {
+			outline: 2px solid #666666;
+			outline-offset: 6px;
+			border-radius: 10px;
 		}
 
 		.tooltip {
@@ -97,8 +122,6 @@
 			cursor: pointer;
 			transition: transform 1s ease;
 			display: block;
-			user-select: none;
-			-webkit-user-drag: none;
 		}
 
 		.center-image:hover {
@@ -121,7 +144,6 @@
 			opacity: 0;
 			pointer-events: none;
 			transition: opacity 1s ease;
-			user-select: none;
 			z-index: 10;
 		}
 
@@ -138,8 +160,6 @@
 			width: clamp(90px, 3vw, 3vw);
 			height: clamp(90px, 3vw, 3vw);
 			z-index: 10;
-			user-select: none;
-			pointer-events: auto;
 		}
 
 		.bottom-images a {
@@ -164,9 +184,7 @@
 			height: auto;
 			cursor: pointer;
 			transition: transform 1s ease;
-			-webkit-user-drag: none;
 			display: block;
-			user-select: none;
 		}
 
 		.bottom-images img:hover {
@@ -219,7 +237,8 @@
 			border-top-color: #666666;
 		}
 
-		.tooltip-bottom.visible {
+		.tooltip-bottom.visible,
+		.bottom-images a:focus-visible .tooltip-bottom {
 			opacity: 1;
 			pointer-events: auto;
 		}
@@ -237,13 +256,9 @@
 			width: 100%;
 			height: 0;
 			padding-bottom: 100%;
-			background-size: contain;
-			background-repeat: no-repeat;
-			background-position: center;
 			cursor: pointer;
 			transition: transform 1s ease;
 			display: block;
-			user-select: none;
 			position: relative;
 		}
 
@@ -261,12 +276,12 @@
 		}
 
 		.logo-layer {
-			background-image: url('https://raw.githubusercontent.com/Lysevych/Lysevych/main/Studio-WildFox-space-logo.webp');
+			background-image: url('/img/berguvo.png');
 			opacity: 1;
 		}
 
 		.paw-layer {
-			background-image: url('https://raw.githubusercontent.com/Lysevych/Lysevych/main/Paw-print.svg');
+			background-image: url('/img/paw.svg');
 			opacity: 0;
 		}
 
@@ -290,12 +305,11 @@
 			opacity: 0;
 			pointer-events: none;
 			transition: opacity 1s ease;
-			user-select: none;
 			z-index: 10;
-			visibility: visible;
 		}
 
-		.tooltip-text-top-right.visible {
+		.tooltip-text-top-right.visible,
+		.top-right-tooltip:focus-visible .tooltip-text-top-right {
 			opacity: 1;
 			pointer-events: auto;
 		}
@@ -316,40 +330,53 @@
 				opacity: 1;
 			}
 		}
+
+		@media (prefers-reduced-motion: reduce) {
+			* {
+				transition: none !important;
+			}
+
+			.center-image:hover,
+			.bottom-images img:hover,
+			.top-right-image:hover {
+				transform: none;
+			}
+		}
 	</style>
 </head>
 
 <body>
-	<div class="tooltip">
-		<img class="center-image" src="https://raw.githubusercontent.com/Lysevych/Lysevych/main/WildFox-logo.webp" alt="WildFox family logo" />
-		<div class="tooltip-text-main" id="tooltip">by Maryna Lysevych<br>& Lysevych Oleksandr<br>© 2015–2026</div>
-	</div>
+	<main class="tooltip">
+		<img class="center-image" src="/img/logo.webp" width="900" height="900" alt="WildFox family logo" />
+		<div class="tooltip-text-main" id="tooltip">by Maryna Lysevych<br>& Lysevych Oleksandr<br>© 2015–<span class="year">2026</span></div>
+	</main>
 
-	<div class="bottom-images">
-		<a href="https://Lysevych.net/" target="_blank" rel="me noopener noreferrer" aria-label="Website of Lysevych Oleksandr">
-			<img src="https://raw.githubusercontent.com/Lysevych/Lysevych/main/Sun.webp" class="footer-image" alt="Sun: Lysevych Oleksandr" />
+	<nav class="bottom-images" aria-label="Family websites">
+		<a href="https://lysevych.net/" target="_blank" rel="me noopener noreferrer">
+			<img src="/img/sun.webp" width="256" height="256" alt="Sun:" />
 			<span class="tooltip-bottom sun">Lysevych Oleksandr</span>
 		</a>
-		<a href="https://Maryna.Lysevych.net/" target="_blank" rel="me noopener noreferrer" aria-label="Website of Maryna Lysevych">
-			<img src="https://raw.githubusercontent.com/Lysevych/Lysevych/main/Moon.webp" class="footer-image" alt="Moon: Maryna Lysevych" />
+		<a href="https://Maryna.Lysevych.net/" target="_blank" rel="me noopener noreferrer">
+			<img src="/img/moon.webp" width="256" height="256" alt="Moon:" />
 			<span class="tooltip-bottom moon">Maryna Lysevych</span>
 		</a>
-	</div>
-	<a href="https://Studio.WildFox.space/" aria-label="Studijos Žurnalas" rel="me noopener noreferrer">
-		<main class="top-right-tooltip">
-			<div class="top-right-image">
-				<div class="logo-layer"></div>
-				<div class="paw-layer"></div>
-			</div>
-			<div class="tooltip-text-top-right" id="tooltip-top-right">Studio Žournal</div>
-		</main>
+	</nav>
+
+	<a class="top-right-tooltip" href="https://berguvo.com/" target="_blank" rel="noopener">
+		<span class="top-right-image">
+			<span class="logo-layer"></span>
+			<span class="paw-layer"></span>
+		</span>
+		<span class="tooltip-text-top-right" id="tooltip-top-right">Berguvo – budgeting app</span>
 	</a>
 
 	<script>
+		document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
 		document.addEventListener('contextmenu', e => e.preventDefault());
 		document.addEventListener('copy', e => e.preventDefault());
 		document.addEventListener('selectstart', e => e.preventDefault());
 		document.addEventListener('dragstart', e => e.preventDefault());
+
 		const tooltip = document.getElementById('tooltip');
 		const tooltipTrigger = document.querySelector('.tooltip');
 		const topRightTooltip = document.getElementById('tooltip-top-right');
@@ -388,6 +415,7 @@
 			clearTimeout(bottomTooltipTimer);
 			document.querySelectorAll('.tooltip-bottom.visible').forEach(el => el.classList.remove('visible'));
 		}
+
 		document.addEventListener('touchstart', (e) => {
 			if (!tooltipTrigger.contains(e.target) && tooltipVisible) hideTooltip();
 			if (!topRightTooltipTrigger.contains(e.target) && topRightTooltipVisible) hideTopRightTooltip();
@@ -395,24 +423,24 @@
 		});
 		tooltipTrigger.addEventListener('mouseenter', showTooltip);
 		tooltipTrigger.addEventListener('mouseleave', hideTooltip);
-		tooltipTrigger.addEventListener('touchstart', (e) => {
+		tooltipTrigger.addEventListener('touchstart', () => {
 			if (tooltipVisible) hideTooltip();
 			else showTooltip();
 		});
 		topRightTooltipTrigger.addEventListener('mouseenter', showTopRightTooltip);
 		topRightTooltipTrigger.addEventListener('mouseleave', hideTopRightTooltip);
 		topRightTooltipTrigger.addEventListener('touchstart', (e) => {
+			// First tap shows the hint, second tap opens the link.
 			if (topRightTooltipVisible) {
 				hideTopRightTooltip();
 				return;
-			} else {
-				e.preventDefault();
-				showTopRightTooltip();
 			}
+			e.preventDefault();
+			showTopRightTooltip();
 		});
 		document.querySelectorAll('.bottom-images a').forEach(link => {
 			const ttip = link.querySelector('.tooltip-bottom');
-			link.addEventListener('touchstart', function(e) {
+			link.addEventListener('touchstart', (e) => {
 				if (ttip.classList.contains('visible')) return;
 				e.preventDefault();
 				hideAllBottomTooltips();
@@ -420,13 +448,13 @@
 				bottomTooltipTimer = setTimeout(() => ttip.classList.remove('visible'), 10000);
 			});
 		});
+
+		// Logo / paw alternation in the top-right corner.
 		const fadeConfig = {
 			startDelay: 3000,
-			fadeDuration: 1000,
-			logoShowDuration: 3000,
 			pawShowDuration: 1000,
 			cycleInterval: 5000,
-			pawImageUrl: 'https://raw.githubusercontent.com/Lysevych/Lysevych/main/Paw-print.svg'
+			pawImageUrl: '/img/paw.svg'
 		};
 
 		function performFadeSequence() {
@@ -446,6 +474,7 @@
 		}
 
 		function startLogoFadeAnimation() {
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 			const pawImage = new Image();
 			pawImage.onload = () => {
 				setTimeout(() => {
@@ -453,12 +482,10 @@
 					setInterval(performFadeSequence, fadeConfig.cycleInterval);
 				}, fadeConfig.startDelay);
 			};
-			pawImage.onerror = () => {
-				console.warn('Unable to upload the “paw”');
-			};
+			pawImage.onerror = () => console.warn('Unable to load the paw image');
 			pawImage.src = fadeConfig.pawImageUrl;
 		}
-		document.addEventListener('DOMContentLoaded', startLogoFadeAnimation);
+		startLogoFadeAnimation();
 	</script>
 </body>
 
