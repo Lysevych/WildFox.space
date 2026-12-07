@@ -273,7 +273,6 @@
 			background-size: contain;
 			background-repeat: no-repeat;
 			background-position: center;
-			will-change: transform, opacity, filter;
 			animation: 7s cubic-bezier(0.4, 0, 0.2, 1) 3s infinite both;
 		}
 
@@ -291,18 +290,18 @@
 
 		/* Every 7 s the logo gently blurs away and the paw pops in, then they swap back. */
 		@keyframes logo-swap {
-			0%, 60% { opacity: 1; transform: scale(1); filter: blur(0); }
+			0%, 60% { opacity: 1; transform: scale(1); filter: none; }
 			67% { opacity: 0; transform: scale(0.5); filter: blur(6px); }
 			86% { opacity: 0; transform: scale(0.5); filter: blur(6px); }
-			94% { opacity: 1; transform: scale(1.08); filter: blur(0); }
-			100% { opacity: 1; transform: scale(1); filter: blur(0); }
+			94% { opacity: 1; transform: scale(1.08); filter: none; }
+			100% { opacity: 1; transform: scale(1); filter: none; }
 		}
 
 		@keyframes paw-swap {
 			0%, 63% { opacity: 0; transform: scale(0.5) rotate(-25deg); filter: blur(6px); }
-			71% { opacity: 1; transform: scale(1.12) rotate(6deg); filter: blur(0); }
-			75% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
-			81% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+			71% { opacity: 1; transform: scale(1.12) rotate(6deg); filter: none; }
+			75% { opacity: 1; transform: scale(1) rotate(0deg); filter: none; }
+			81% { opacity: 1; transform: scale(1) rotate(0deg); filter: none; }
 			89%, 100% { opacity: 0; transform: scale(0.5) rotate(20deg); filter: blur(6px); }
 		}
 
@@ -461,7 +460,7 @@
 			<span class="logo-layer"></span>
 			<span class="paw-layer"></span>
 		</span>
-		<span class="tooltip-text-top-right" id="tooltip-top-right">Where my money goes · Berguvo</span>
+		<span class="tooltip-text-top-right" id="tooltip-top-right">Where my money goes</span>
 	</a>
 
 	<script>
