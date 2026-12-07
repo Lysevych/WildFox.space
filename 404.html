@@ -89,36 +89,26 @@
 			position: absolute;
 			bottom: 100%;
 			left: 50%;
-			transform: translateX(-50%);
-			margin-bottom: 20px;
+			margin-bottom: 16px;
 			background-color: #ffffff;
 			color: #666666;
-			padding: 10px 10px 10px 10px;
-			border-radius: 10px;
+			padding: 9px 16px;
+			border-radius: 16px;
 			font-size: 15px;
-			text-shadow: 0px 0px 3px #999999;
 			white-space: nowrap;
+			box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 			opacity: 0;
-			visibility: hidden;
-			transition: opacity 1s ease;
+			transform: translateX(-50%) scale(0.3);
+			transform-origin: 50% 100%;
+			pointer-events: none;
+			transition: opacity 0.2s ease, transform 0.25s ease-in;
 		}
 
 		.tooltip-text.visible,
 		.tooltip-container:focus-within .tooltip-text {
 			opacity: 1;
-			visibility: visible;
-			filter: drop-shadow(0px 0px 3px #666666);
-		}
-
-		.tooltip-text::after {
-			content: "";
-			position: absolute;
-			top: 100%;
-			left: 50%;
-			transform: translateX(-50%);
-			border-left: 7px solid transparent;
-			border-right: 7px solid transparent;
-			border-top: 10px solid #ffffff;
+			transform: translateX(-50%) scale(1);
+			transition: opacity 0.2s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 		}
 
 		@media (prefers-reduced-motion: reduce) {
