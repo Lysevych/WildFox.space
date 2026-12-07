@@ -1,9 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="550 550 4900 4900">
-<defs><linearGradient id="g" x1="600" y1="0" x2="5400" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#999999"/><stop offset="1" stop-color="#666666"/></linearGradient></defs>
-<g fill="url(#g)" stroke="#ffffff" stroke-width="260" stroke-linejoin="round" paint-order="stroke">
-<path d="M 4206.0 1012.8 L 4201.0 997.9 C 4156.5 866.2 4059.5 781.9 3952.8 781.9 C 3846.1 781.9 3749.1 866.2 3704.6 997.9 C 3688.8 1044.4 3660.2 1143.6 3587.9 1145.8 C 3515.5 1143.6 3486.8 1044.4 3471.1 997.9 C 3426.5 866.2 3329.6 781.9 3222.9 781.9 C 3116.2 781.9 3019.2 866.2 2974.7 997.9 C 2958.9 1044.4 2930.3 1143.6 2858.0 1145.8 C 2785.6 1143.6 2756.9 1044.4 2741.2 997.9 C 2696.6 866.2 2599.7 781.9 2493.0 781.9 C 2386.2 781.9 2289.3 866.2 2244.7 997.9 C 2229.0 1044.4 2200.3 1143.6 2128.1 1145.8 C 2055.7 1143.6 2027.0 1044.4 2011.3 997.9 C 1966.7 866.2 1869.8 781.9 1763.0 781.9 C 1656.3 781.9 1559.4 866.2 1514.8 997.9 L 1514.7 998.3 L 1515.3 998.3 L 1515.3 1975.9 L 4206.0 1975.9 Z"/>
-<path d="M 5121.9 4579.9 L 5121.9 4033.2 L 5121.9 2068.2 C 5121.9 1715.7 4836.1 1429.9 4483.6 1429.9 L 1237.8 1429.9 C 885.3 1429.9 599.5 1715.7 599.5 2068.2 L 599.5 4033.2 L 599.5 4579.9 C 599.5 4932.5 885.3 5218.3 1237.8 5218.3 L 4483.6 5218.3 C 4836.1 5218.3 5121.9 4932.5 5121.9 4579.9 Z"/>
-<path d="M 5399.5 3925.0 L 5399.5 3092.4 C 5399.5 2939.1 5275.2 2814.8 5121.9 2814.8 L 5121.9 2991.0 L 4572.4 2991.0 L 4010.4 2991.0 L 4009.7 2991.0 C 3675.2 2991.0 3404.0 3262.2 3404.0 3596.8 C 3404.0 3931.3 3675.2 4202.5 4009.7 4202.5 L 4010.4 4202.5 L 5121.9 4202.5 C 5275.2 4202.5 5399.5 4078.2 5399.5 3925.0 Z"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 6000 6000" xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest">
+<g id="Pictogram">
+<linearGradient id="bgG" x1="0" y1="0" x2="6000" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#999999"/><stop offset="1" stop-color="#666666"/></linearGradient><clipPath id="sq"><rect width="6000" height="6000" rx="1342"/></clipPath><path id="Pictogram-background-Apple" clip-path="url(#sq)" fill="url(#bgG)" fill-rule="evenodd" stroke="none" d="M 0 6000 L 5999.9 6000 L 5999.9 0.0 L 0 0.0 Z"/>
+<g id="Wallet">
+<linearGradient id="linearGradient1" x1="3000.3" y1="1977.6" x2="3000.3" y2="5214.0" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#f2f2f2" stop-opacity="1"/>
+<stop offset="1" stop-color="#d6d6d6" stop-opacity="1"/>
+</linearGradient>
+<filter id="filter1" x="0" y="0" width="6000" height="6000" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-color="#8c8c8c" flood-opacity="1"/>
+<feComposite in2="SourceGraphic" operator="out"/>
+<feGaussianBlur stdDeviation="50"/>
+<feOffset dx="0" dy="-100"/>
+<feComposite in2="SourceGraphic" operator="atop"/>
+</filter>
+<path id="path1" fill="url(#linearGradient1)" fill-rule="evenodd" stroke="none" filter="url(#filter1)" d="M 5121.9 4579.9 L 5121.9 4033.2 L 5121.9 2068.2 C 5121.9 1715.7 4836.1 1429.9 4483.6 1429.9 L 1237.8 1429.9 C 885.3 1429.9 599.5 1715.7 599.5 2068.2 L 599.5 4033.2 L 599.5 4579.9 C 599.5 4932.5 885.3 5218.3 1237.8 5218.3 L 4483.6 5218.3 C 4836.1 5218.3 5121.9 4932.5 5121.9 4579.9 Z"/>
+<linearGradient id="linearGradient2" x1="3003.1" y1="1977.9" x2="3003.1" y2="1429.6" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#8c8c8c" stop-opacity="1"/>
+<stop offset="1" stop-color="#d6d6d6" stop-opacity="1"/>
+</linearGradient>
+<filter id="filter2" x="0" y="0" width="6000" height="6000" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="50"/>
+<feOffset dx="-0" dy="100" result="offsetblur"/>
+<feFlood flood-color="#8c8c8c" flood-opacity="0.2"/>
+<feComposite in2="offsetblur" operator="in"/>
+<feMerge>
+<feMergeNode/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+<path id="Shadow" fill="url(#linearGradient2)" fill-rule="evenodd" stroke="none" filter="url(#filter2)" d="M 5121.9 2036.3 L 5116.4 1976.7 C 5071.9 1667.5 4811.1 1429.9 4489.1 1429.9 L 4430.8 1429.9 L 1259.3 1429.9 L 1238.5 1429.9 L 1238.9 1430.2 C 991.2 1436.4 793.7 1556.3 793.7 1703.3 L 794.4 1717.4 C 806.8 1861.8 1010.2 1976.7 1259.3 1976.7 L 4489.1 1976.7 C 4810.2 1976.7 5076.0 2213.0 5121.5 2520.9 Z"/>
+<filter id="filter3" x="0" y="0" width="6000" height="6000" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="15"/>
+<feOffset dx="0" dy="-0" result="offsetblur"/>
+<feFlood flood-color="#8c8c8c" flood-opacity="1"/>
+<feComposite in2="offsetblur" operator="in"/>
+<feMerge>
+<feMergeNode/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+<path id="Strap-shadow" fill="#8c8c8c" fill-rule="evenodd" stroke="none" filter="url(#filter3)" d="M 5121.0 2991.1 L 4572.4 2991.1 L 4010.4 2991.1 L 4009.7 2991.1 C 3675.2 2991.0 3404.0 3262.2 3404.0 3596.8 C 3404.0 3931.3 3675.2 4202.5 4009.7 4202.5 L 4010.4 4202.5 L 5121.0 4202.5 Z"/>
+<linearGradient id="linearGradient3" x1="3404.4" y1="3594.4" x2="5398.5" y2="3594.1" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#d6d6d6" stop-opacity="1"/>
+<stop offset="1" stop-color="#8c8c8c" stop-opacity="1"/>
+</linearGradient>
+<filter id="filter4" x="0" y="0" width="6000" height="6000" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-color="#8c8c8c" flood-opacity="1"/>
+<feComposite in2="SourceGraphic" operator="out"/>
+<feGaussianBlur stdDeviation="50"/>
+<feOffset dx="0" dy="-100"/>
+<feComposite in2="SourceGraphic" operator="atop"/>
+</filter>
+<path id="Strap" fill="url(#linearGradient3)" fill-rule="evenodd" stroke="none" filter="url(#filter4)" d="M 5399.5 3925.0 L 5399.5 3092.4 C 5399.5 2939.1 5275.2 2814.8 5121.9 2814.8 L 5121.9 2991.0 L 4572.4 2991.0 L 4010.4 2991.0 L 4009.7 2991.0 C 3675.2 2991.0 3404.0 3262.2 3404.0 3596.8 C 3404.0 3931.3 3675.2 4202.5 4009.7 4202.5 L 4010.4 4202.5 L 5121.9 4202.5 C 5275.2 4202.5 5399.5 4078.2 5399.5 3925.0 Z"/>
+<filter id="filter5" x="0" y="0" width="6000" height="6000" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="50"/>
+<feOffset dx="0" dy="-0" result="offsetblur"/>
+<feFlood flood-color="#8c8c8c" flood-opacity="1"/>
+<feComposite in2="offsetblur" operator="in"/>
+<feMerge>
+<feMergeNode/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+<path id="Button" fill="#ffffff" fill-rule="evenodd" stroke="none" filter="url(#filter5)" d="M 4323.3 3596.4 C 4323.3 3423.0 4182.7 3282.5 4009.3 3282.5 C 3835.9 3282.5 3695.4 3423.0 3695.4 3596.4 C 3695.4 3769.8 3835.9 3910.4 4009.3 3910.4 C 4182.7 3910.4 4323.3 3769.8 4323.3 3596.4 Z"/>
+<filter id="filter6" x="0" y="0" width="6000" height="6000" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-color="#8c8c8c" flood-opacity="0.3"/>
+<feComposite in2="SourceGraphic" operator="out"/>
+<feGaussianBlur stdDeviation="50"/>
+<feOffset dx="0" dy="-100"/>
+<feComposite in2="SourceGraphic" operator="atop"/>
+</filter>
+<path id="Receipt" fill="#ffffff" fill-rule="evenodd" stroke="none" filter="url(#filter6)" d="M 4206.0 1012.8 L 4201.0 997.9 C 4156.5 866.2 4059.5 781.9 3952.8 781.9 C 3846.1 781.9 3749.1 866.2 3704.6 997.9 C 3688.8 1044.4 3660.2 1143.6 3587.9 1145.8 C 3515.5 1143.6 3486.8 1044.4 3471.1 997.9 C 3426.5 866.2 3329.6 781.9 3222.9 781.9 C 3116.2 781.9 3019.2 866.2 2974.7 997.9 C 2958.9 1044.4 2930.3 1143.6 2858.0 1145.8 C 2785.6 1143.6 2756.9 1044.4 2741.2 997.9 C 2696.6 866.2 2599.7 781.9 2493.0 781.9 C 2386.2 781.9 2289.3 866.2 2244.7 997.9 C 2229.0 1044.4 2200.3 1143.6 2128.1 1145.8 C 2055.7 1143.6 2027.0 1044.4 2011.3 997.9 C 1966.7 866.2 1869.8 781.9 1763.0 781.9 C 1656.3 781.9 1559.4 866.2 1514.8 997.9 L 1514.7 998.3 L 1515.3 998.3 L 1515.3 1975.9 L 4206.0 1975.9 Z"/>
 </g>
-<path fill="#ffffff" d="M 4323.3 3596.4 C 4323.3 3423.0 4182.7 3282.5 4009.3 3282.5 C 3835.9 3282.5 3695.4 3423.0 3695.4 3596.4 C 3695.4 3769.8 3835.9 3910.4 4009.3 3910.4 C 4182.7 3910.4 4323.3 3769.8 4323.3 3596.4 Z"/>
-</svg>
+</g>
+<metadata></metadata></svg>
