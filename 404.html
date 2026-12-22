@@ -35,7 +35,7 @@
 			left: 50%;
 			transform: translate(-50%, -50%);
 			border-radius: 10px;
-			transition: transform 1s ease;
+			transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 		}
 
 		.image-box:hover {
@@ -78,7 +78,7 @@
 			width: clamp(90px, 3vw, 3vw);
 			height: clamp(90px, 3vw, 3vw);
 			cursor: pointer;
-			transition: transform 1s ease;
+			transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 		}
 
 		.bottom-image:hover {
@@ -156,10 +156,74 @@
 			}
 		}
 
+		/* The 404 picture: a paw steps onto the disc, leaves its print, lifts off, and again. */
+		.main-image {
+			overflow: visible;
+		}
+
+		.digit,
+		.disc,
+		.paw {
+			transform-box: fill-box;
+			transform-origin: 50% 50%;
+		}
+
+		.paw {
+			fill: #ffffff; /* same as the page background */
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			.main-image {
+				animation: picture-in 0.6s ease both;
+			}
+
+			.paw {
+				animation: paw-step 6s 0.7s infinite both;
+			}
+
+			.disc {
+				animation: disc-press 6s 0.7s infinite both;
+			}
+
+			.digit {
+				animation: digit-hop 6s 0.7s infinite both;
+			}
+		}
+
+		@keyframes picture-in {
+			from { opacity: 0; transform: scale(0.94); }
+		}
+
+		@keyframes paw-step {
+			0% { opacity: 0; transform: scale(1.6) rotate(-8deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+			6% { opacity: 1; transform: scale(1); animation-timing-function: ease-out; }
+			8% { transform: scale(0.9); animation-timing-function: ease-in-out; }
+			13% { transform: scale(1.03); animation-timing-function: ease-in-out; }
+			17%, 86% { opacity: 1; transform: scale(1); animation-timing-function: ease-in; }
+			93%, 100% { opacity: 0; transform: scale(1.35) rotate(6deg); }
+		}
+
+		@keyframes disc-press {
+			0%, 6% { transform: scale(1); animation-timing-function: ease-out; }
+			8% { transform: scale(0.9); animation-timing-function: ease-in-out; }
+			13% { transform: scale(1.03); animation-timing-function: ease-in-out; }
+			17%, 100% { transform: scale(1); }
+		}
+
+		@keyframes digit-hop {
+			0%, 6.5% { transform: translateY(0); animation-timing-function: ease-out; }
+			10% { transform: translateY(-14px); animation-timing-function: ease-in; }
+			14%, 100% { transform: translateY(0); }
+		}
+
 		/* Dark look, when the device asks for it. */
 		@media (prefers-color-scheme: dark) {
 			body {
 				background: #1c1c1c;
+			}
+
+			.paw {
+				fill: #1c1c1c;
 			}
 
 			.tooltip-container a:focus-visible {
@@ -172,7 +236,22 @@
 <body>
 
 	<main class="image-box">
-		<img class="main-image" src="/img/404.svg" width="1000" height="472" alt="Page not found on WildFox.space">
+		<svg class="main-image" viewBox="0 0 1000 472" role="img" aria-label="Page not found on WildFox.space">
+			<defs>
+				<linearGradient id="grey" gradientUnits="userSpaceOnUse" x1="15" y1="0" x2="985" y2="0">
+					<stop offset="0" stop-color="#999999" />
+					<stop offset="1" stop-color="#666666" />
+				</linearGradient>
+			</defs>
+			<g fill="none" stroke="url(#grey)" stroke-width="60" stroke-linecap="round" stroke-linejoin="round">
+				<path class="digit" d="M 185 86 L 45 296 H 250 M 185 206 V 386" />
+				<path class="digit" d="M 890 86 L 750 296 H 955 M 890 206 V 386" />
+			</g>
+			<circle class="disc" cx="500" cy="236" r="180" fill="url(#grey)" />
+			<g transform="translate(500 232) scale(0.26) translate(-503 -500)">
+				<path class="paw" d="M 644 83 C 642 83 640 83 638 84 C 567 96 528 175 522 244 C 514 306 540 387 607 401 C 616 402 626 402 636 399 C 715 371 751 273 739 192 C 736 140 698 83 644 83 Z M 342 87 C 297 88 263 134 256 178 C 241 265 279 373 366 401 C 374 402 383 403 391 401 C 450 391 475 323 472 267 C 471 194 434 110 361 89 C 354 87 348 87 342 87 Z M 837 333 C 760 338 707 418 700 492 C 690 545 717 617 776 621 C 858 620 914 529 916 451 C 921 399 892 336 837 333 Z M 166 351 C 133 351 101 371 91 405 C 62 497 119 614 213 633 C 252 640 287 609 297 572 C 317 491 275 398 203 361 C 192 354 179 351 166 351 Z M 509 516 C 446 516 381 550 339 600 C 295 658 258 726 244 800 C 226 853 266 914 320 915 C 386 917 443 870 508 866 C 563 857 613 887 663 907 C 705 926 764 919 786 871 C 803 823 778 771 757 728 C 714 659 669 585 599 542 C 572 524 541 516 509 516 Z" />
+			</g>
+		</svg>
 	</main>
 
 	<div class="tooltip-container" id="tooltipContainer">
