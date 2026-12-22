@@ -5,7 +5,9 @@
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>WildFox</title>
-	<meta name="theme-color" content="#ffffff" />
+	<meta name="color-scheme" content="light dark" />
+	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+	<meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)" />
 	<meta name="description" content="WildFox – family website of Maryna Lysevych and Lysevych Oleksandr, makers of Berguvo, a calm, private budgeting app for Mac, iPhone and iPad." />
 	<meta name="author" content="Lysevych Oleksandr" />
 	<meta name="copyright" content="© 2015–2026 Maryna Lysevych & Lysevych Oleksandr">
@@ -456,6 +458,26 @@
 			.bottom-images img:active {
 				transform: scale(0.94);
 				transition-duration: 0.15s;
+			}
+		}
+
+		/* Dark look, when the device asks for it. */
+		@media (prefers-color-scheme: dark) {
+			html,
+			body {
+				background-color: #1c1c1c;
+			}
+
+			a:focus-visible {
+				outline-color: #999999;
+			}
+
+			.social-icon {
+				filter: grayscale(100%) brightness(1.3);
+			}
+
+			.paw-layer {
+				background-image: url('/img/paw-dark.svg');
 			}
 		}
 	</style>
