@@ -44,7 +44,7 @@
 
 		.main-image {
 			display: block;
-			width: clamp(300px, 50vw, 700px);
+			width: clamp(240px, 30vw, 440px);
 			height: auto;
 			max-height: 500px;
 			object-fit: contain;
@@ -137,7 +137,7 @@
 
 		@media (orientation: portrait) {
 			.main-image {
-				width: min(85vw, 700px);
+				width: min(62vw, 440px);
 			}
 		}
 
@@ -156,7 +156,7 @@
 			}
 		}
 
-		/* The 404 picture: a paw steps onto the disc, leaves its print, lifts off, and again. */
+		/* The 404 picture: a paw steps onto the disc, leaves its print, then falls through it, and again. */
 		.main-image {
 			overflow: visible;
 		}
@@ -195,19 +195,23 @@
 		}
 
 		@keyframes paw-step {
-			0% { opacity: 0; transform: scale(1.6) rotate(-8deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+			0% { opacity: 0; transform: scale(1.35) rotate(-8deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
 			6% { opacity: 1; transform: scale(1); animation-timing-function: ease-out; }
 			8% { transform: scale(0.9); animation-timing-function: ease-in-out; }
 			13% { transform: scale(1.03); animation-timing-function: ease-in-out; }
-			17%, 86% { opacity: 1; transform: scale(1); animation-timing-function: ease-in; }
-			93%, 100% { opacity: 0; transform: scale(1.35) rotate(6deg); }
+			17%, 80% { opacity: 1; transform: scale(1); animation-timing-function: ease-out; }
+			83% { opacity: 1; transform: scale(1.07); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+			93% { opacity: 1; transform: scale(0.06) rotate(35deg); }
+			94%, 100% { opacity: 0; transform: scale(0) rotate(38deg); }
 		}
 
 		@keyframes disc-press {
 			0%, 6% { transform: scale(1); animation-timing-function: ease-out; }
 			8% { transform: scale(0.9); animation-timing-function: ease-in-out; }
 			13% { transform: scale(1.03); animation-timing-function: ease-in-out; }
-			17%, 100% { transform: scale(1); }
+			17%, 91% { transform: scale(1); animation-timing-function: ease-out; }
+			94% { transform: scale(0.95); animation-timing-function: ease-in-out; }
+			98%, 100% { transform: scale(1); }
 		}
 
 		@keyframes digit-hop {
@@ -243,12 +247,12 @@
 					<stop offset="1" stop-color="#666666" />
 				</linearGradient>
 			</defs>
-			<g fill="none" stroke="url(#grey)" stroke-width="60" stroke-linecap="round" stroke-linejoin="round">
-				<path class="digit" d="M 185 86 L 45 296 H 250 M 185 206 V 386" />
-				<path class="digit" d="M 890 86 L 750 296 H 955 M 890 206 V 386" />
+			<g fill="none" stroke="url(#grey)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
+				<path class="digit" d="M 188 75 L 34 304 H 261 M 188 204 V 397" />
+				<path class="digit" d="M 893 75 L 739 304 H 966 M 893 204 V 397" />
 			</g>
 			<circle class="disc" cx="500" cy="236" r="180" fill="url(#grey)" />
-			<g transform="translate(500 232) scale(0.26) translate(-503 -500)">
+			<g transform="translate(500 232) scale(0.29) translate(-503 -500)">
 				<path class="paw" d="M 644 83 C 642 83 640 83 638 84 C 567 96 528 175 522 244 C 514 306 540 387 607 401 C 616 402 626 402 636 399 C 715 371 751 273 739 192 C 736 140 698 83 644 83 Z M 342 87 C 297 88 263 134 256 178 C 241 265 279 373 366 401 C 374 402 383 403 391 401 C 450 391 475 323 472 267 C 471 194 434 110 361 89 C 354 87 348 87 342 87 Z M 837 333 C 760 338 707 418 700 492 C 690 545 717 617 776 621 C 858 620 914 529 916 451 C 921 399 892 336 837 333 Z M 166 351 C 133 351 101 371 91 405 C 62 497 119 614 213 633 C 252 640 287 609 297 572 C 317 491 275 398 203 361 C 192 354 179 351 166 351 Z M 509 516 C 446 516 381 550 339 600 C 295 658 258 726 244 800 C 226 853 266 914 320 915 C 386 917 443 870 508 866 C 563 857 613 887 663 907 C 705 926 764 919 786 871 C 803 823 778 771 757 728 C 714 659 669 585 599 542 C 572 524 541 516 509 516 Z" />
 			</g>
 		</svg>
