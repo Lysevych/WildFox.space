@@ -156,20 +156,47 @@
 			}
 		}
 
-		/* The 404 picture: a paw steps onto the disc, leaves its print, then falls through it, and again. */
+		/* Phones on their side: room above the picture for the walking paw. */
+		@media (orientation: landscape) and (max-height: 500px) {
+			.image-box {
+				top: 39%;
+			}
+
+			.tooltip-container {
+				bottom: 14px;
+			}
+
+			.bottom-image {
+				width: 70px;
+				height: 70px;
+			}
+		}
+
+		/* The 404 picture: a paw walks up, steps onto the disc, walks on; its print stays, then sinks. */
 		.main-image {
 			overflow: visible;
 		}
 
 		.digit,
 		.disc,
-		.paw {
+		.print,
+		.paw,
+		.shadow {
 			transform-box: fill-box;
 			transform-origin: 50% 50%;
 		}
 
-		.paw {
+		.print {
 			fill: #ffffff; /* same as the page background */
+		}
+
+		.paw {
+			fill: #383838;
+			opacity: 0;
+		}
+
+		.shadow {
+			opacity: 0;
 		}
 
 		@media (prefers-reduced-motion: no-preference) {
@@ -178,15 +205,23 @@
 			}
 
 			.paw {
-				animation: paw-step 6s 0.7s infinite both;
+				animation: paw-walk 7s 0.7s infinite both;
+			}
+
+			.shadow {
+				animation: paw-shadow 7s 0.7s infinite both;
+			}
+
+			.print {
+				animation: paw-print 7s 0.7s infinite both;
 			}
 
 			.disc {
-				animation: disc-press 6s 0.7s infinite both;
+				animation: disc-press 7s 0.7s infinite both;
 			}
 
 			.digit {
-				animation: digit-hop 6s 0.7s infinite both;
+				animation: digit-hop 7s 0.7s infinite both;
 			}
 		}
 
@@ -194,30 +229,61 @@
 			from { opacity: 0; transform: scale(0.94); }
 		}
 
-		@keyframes paw-step {
-			0% { opacity: 0; transform: scale(1.35) rotate(-8deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
-			6% { opacity: 1; transform: scale(1); animation-timing-function: ease-out; }
-			8% { transform: scale(0.9); animation-timing-function: ease-in-out; }
-			13% { transform: scale(1.03); animation-timing-function: ease-in-out; }
-			17%, 80% { opacity: 1; transform: scale(1); animation-timing-function: ease-out; }
+		@keyframes paw-walk {
+			0% { opacity: 0; transform: translate(0, 1500px); }
+			4%, 7% { opacity: 1; transform: translate(0, 1500px); animation-timing-function: ease-in; }
+			9% { opacity: 1; transform: translate(0, 1430px) scale(1, 0.86); animation-timing-function: linear; }
+			13% { transform: translate(-50px, 760px) scale(1.2); animation-timing-function: linear; }
+			17% { transform: translate(-10px, 110px) scale(1.1); animation-timing-function: ease-in; }
+			18.5% { transform: translate(0, 58px) scale(1, 0.86); animation-timing-function: ease-out; }
+			20% { transform: scale(1); animation-timing-function: ease-out; }
+			22% { transform: scale(0.94); animation-timing-function: ease-in-out; }
+			27%, 32% { transform: scale(1); animation-timing-function: ease-in; }
+			35% { transform: translate(0, -62px) scale(1, 0.85); animation-timing-function: linear; }
+			39% { transform: translate(50px, -740px) scale(1.2); animation-timing-function: linear; }
+			43% { transform: translate(10px, -1390px) scale(1.1); animation-timing-function: ease-in; }
+			44.5% { transform: translate(0, -1442px) scale(1, 0.86); animation-timing-function: ease-out; }
+			46%, 52% { opacity: 1; transform: translate(0, -1500px); }
+			58%, 100% { opacity: 0; transform: translate(0, -1500px); }
+		}
+
+		/* The shadow slides away from the paw while it is in the air. */
+		@keyframes paw-shadow {
+			0%, 7% { opacity: 0; transform: translate(0, 1500px); animation-timing-function: linear; }
+			13% { opacity: 0.22; transform: translate(40px, 880px) scale(1.12); animation-timing-function: linear; }
+			17% { opacity: 0.3; transform: translate(20px, 150px) scale(1.04); animation-timing-function: ease-in; }
+			20%, 32% { opacity: 0; transform: none; animation-timing-function: linear; }
+			35% { opacity: 0.12; transform: translate(20px, -20px); animation-timing-function: linear; }
+			39% { opacity: 0.22; transform: translate(140px, -620px) scale(1.12); animation-timing-function: linear; }
+			43% { opacity: 0.3; transform: translate(40px, -1350px) scale(1.04); animation-timing-function: ease-in; }
+			46%, 100% { opacity: 0; transform: translate(0, -1500px); }
+		}
+
+		@keyframes paw-print {
+			0%, 20% { opacity: 0; transform: scale(1); }
+			20.1% { opacity: 1; transform: scale(1); animation-timing-function: ease-out; }
+			22% { transform: scale(0.94); animation-timing-function: ease-in-out; }
+			27%, 80% { opacity: 1; transform: scale(1); animation-timing-function: ease-out; }
 			83% { opacity: 1; transform: scale(1.07); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
 			93% { opacity: 1; transform: scale(0.06) rotate(35deg); }
 			94%, 100% { opacity: 0; transform: scale(0) rotate(38deg); }
 		}
 
 		@keyframes disc-press {
-			0%, 6% { transform: scale(1); animation-timing-function: ease-out; }
-			8% { transform: scale(0.9); animation-timing-function: ease-in-out; }
-			13% { transform: scale(1.03); animation-timing-function: ease-in-out; }
-			17%, 91% { transform: scale(1); animation-timing-function: ease-out; }
+			0%, 18.5% { transform: scale(1); animation-timing-function: ease-out; }
+			22% { transform: scale(0.93); animation-timing-function: ease-in-out; }
+			27%, 32% { transform: scale(0.98); animation-timing-function: ease-out; }
+			37% { transform: translateY(8px) scale(0.97); animation-timing-function: ease-in-out; }
+			42% { transform: scale(1.02); animation-timing-function: ease-in-out; }
+			46%, 91% { transform: scale(1); animation-timing-function: ease-out; }
 			94% { transform: scale(0.95); animation-timing-function: ease-in-out; }
 			98%, 100% { transform: scale(1); }
 		}
 
 		@keyframes digit-hop {
-			0%, 6.5% { transform: translateY(0); animation-timing-function: ease-out; }
-			10% { transform: translateY(-14px); animation-timing-function: ease-in; }
-			14%, 100% { transform: translateY(0); }
+			0%, 20% { transform: translateY(0); animation-timing-function: ease-out; }
+			23% { transform: translateY(-14px); animation-timing-function: ease-in; }
+			26.5%, 100% { transform: translateY(0); }
 		}
 
 		/* Dark look, when the device asks for it. */
@@ -226,8 +292,12 @@
 				background: #1c1c1c;
 			}
 
-			.paw {
+			.print {
 				fill: #1c1c1c;
+			}
+
+			.paw {
+				fill: #d6d6d6;
 			}
 
 			.tooltip-container a:focus-visible {
@@ -253,6 +323,8 @@
 			</g>
 			<circle class="disc" cx="500" cy="236" r="180" fill="url(#grey)" />
 			<g transform="translate(500 232) scale(0.29) translate(-503 -500)">
+				<path class="print" d="M 644 83 C 642 83 640 83 638 84 C 567 96 528 175 522 244 C 514 306 540 387 607 401 C 616 402 626 402 636 399 C 715 371 751 273 739 192 C 736 140 698 83 644 83 Z M 342 87 C 297 88 263 134 256 178 C 241 265 279 373 366 401 C 374 402 383 403 391 401 C 450 391 475 323 472 267 C 471 194 434 110 361 89 C 354 87 348 87 342 87 Z M 837 333 C 760 338 707 418 700 492 C 690 545 717 617 776 621 C 858 620 914 529 916 451 C 921 399 892 336 837 333 Z M 166 351 C 133 351 101 371 91 405 C 62 497 119 614 213 633 C 252 640 287 609 297 572 C 317 491 275 398 203 361 C 192 354 179 351 166 351 Z M 509 516 C 446 516 381 550 339 600 C 295 658 258 726 244 800 C 226 853 266 914 320 915 C 386 917 443 870 508 866 C 563 857 613 887 663 907 C 705 926 764 919 786 871 C 803 823 778 771 757 728 C 714 659 669 585 599 542 C 572 524 541 516 509 516 Z" />
+				<path class="shadow" d="M 644 83 C 642 83 640 83 638 84 C 567 96 528 175 522 244 C 514 306 540 387 607 401 C 616 402 626 402 636 399 C 715 371 751 273 739 192 C 736 140 698 83 644 83 Z M 342 87 C 297 88 263 134 256 178 C 241 265 279 373 366 401 C 374 402 383 403 391 401 C 450 391 475 323 472 267 C 471 194 434 110 361 89 C 354 87 348 87 342 87 Z M 837 333 C 760 338 707 418 700 492 C 690 545 717 617 776 621 C 858 620 914 529 916 451 C 921 399 892 336 837 333 Z M 166 351 C 133 351 101 371 91 405 C 62 497 119 614 213 633 C 252 640 287 609 297 572 C 317 491 275 398 203 361 C 192 354 179 351 166 351 Z M 509 516 C 446 516 381 550 339 600 C 295 658 258 726 244 800 C 226 853 266 914 320 915 C 386 917 443 870 508 866 C 563 857 613 887 663 907 C 705 926 764 919 786 871 C 803 823 778 771 757 728 C 714 659 669 585 599 542 C 572 524 541 516 509 516 Z" />
 				<path class="paw" d="M 644 83 C 642 83 640 83 638 84 C 567 96 528 175 522 244 C 514 306 540 387 607 401 C 616 402 626 402 636 399 C 715 371 751 273 739 192 C 736 140 698 83 644 83 Z M 342 87 C 297 88 263 134 256 178 C 241 265 279 373 366 401 C 374 402 383 403 391 401 C 450 391 475 323 472 267 C 471 194 434 110 361 89 C 354 87 348 87 342 87 Z M 837 333 C 760 338 707 418 700 492 C 690 545 717 617 776 621 C 858 620 914 529 916 451 C 921 399 892 336 837 333 Z M 166 351 C 133 351 101 371 91 405 C 62 497 119 614 213 633 C 252 640 287 609 297 572 C 317 491 275 398 203 361 C 192 354 179 351 166 351 Z M 509 516 C 446 516 381 550 339 600 C 295 658 258 726 244 800 C 226 853 266 914 320 915 C 386 917 443 870 508 866 C 563 857 613 887 663 907 C 705 926 764 919 786 871 C 803 823 778 771 757 728 C 714 659 669 585 599 542 C 572 524 541 516 509 516 Z" />
 			</g>
 		</svg>
