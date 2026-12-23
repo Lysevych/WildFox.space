@@ -289,8 +289,8 @@
 				animation: none !important;
 			}
 
-			.light {
-				display: none;
+			.picture {
+				transform: none !important;
 			}
 		}
 
@@ -301,7 +301,7 @@
 			color: #555555;
 			line-height: 1.4;
 			opacity: 0;
-			transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+			transition: opacity 0.1s ease, transform 0s 0.1s; /* leaves at once, so two captions never overlap */
 		}
 
 		.tooltip-text-main,
@@ -319,6 +319,7 @@
 		.bottom-images a:focus-visible .tooltip-bottom,
 		.top-right-tooltip:focus-visible .tooltip-text-top-right {
 			opacity: 1;
+			transition: opacity 0.5s ease 0.1s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s;
 		}
 
 		.tooltip-text-main.visible,
@@ -336,33 +337,35 @@
 			.bottom-images a:hover .tooltip-bottom {
 				opacity: 1;
 				transform: translate(-50%, 0);
+				transition: opacity 0.5s ease 0.1s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s;
 			}
 		}
 
-		/* Light: one slow, soft pass of light over the picture that is pointed at. Once started, it always finishes. */
+		/* Tilt and light: the picture turns a little after the cursor, with a soft glow under it. */
+		.picture {
+			display: block;
+			position: relative;
+			transition: transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1);
+		}
+
+		.picture.tilted {
+			transform: perspective(600px) rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg)) scale(1.05);
+			transition: transform 0.2s ease-out;
+		}
+
 		.light {
 			position: absolute;
 			inset: 0;
-			overflow: hidden;
 			pointer-events: none;
+			opacity: 0;
+			transition: opacity 0.4s ease;
+			background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.12) 45%, transparent 65%);
 			-webkit-mask: var(--shape) center / 100% 100% no-repeat;
 			mask: var(--shape) center / 100% 100% no-repeat;
 		}
 
-		.light::before {
-			content: "";
-			position: absolute;
-			inset: -30% -75%;
-			background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 37%, rgba(255, 255, 255, 0.24) 44%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0.24) 56%, rgba(255, 255, 255, 0.06) 63%, transparent 70%);
-			transform: translateX(-62%);
-		}
-
-		.light.shine::before {
-			animation: shine 2.6s cubic-bezier(0.4, 0, 0.5, 1);
-		}
-
-		@keyframes shine {
-			to { transform: translateX(62%); }
+		.tilted .light {
+			opacity: 1;
 		}
 
 		/* Phones and tablets */
@@ -448,26 +451,32 @@
 
 <body>
 	<main class="tooltip">
-		<img class="center-image" src="/img/logo.webp" width="900" height="900" alt="WildFox family logo" />
-		<span class="light" style="--shape: url(/img/logo.webp)"></span>
+		<span class="picture">
+			<img class="center-image" src="/img/logo.webp" width="900" height="900" alt="WildFox family logo" />
+			<span class="light" style="--shape: url(/img/logo.webp)"></span>
+		</span>
 		<div class="tooltip-text-main" id="tooltip">by Maryna Lysevych<br>& Lysevych Oleksandr<br>© 2015–<span class="year">2026</span></div>
 	</main>
 
 	<nav class="bottom-images" aria-label="Family websites">
 		<a href="https://lysevych.net/" target="_blank" rel="me noopener noreferrer">
-			<img src="/img/sun.webp" width="256" height="256" alt="Sun:" />
-			<span class="light" style="--shape: url(/img/sun.webp)"></span>
+			<span class="picture">
+				<img src="/img/sun.webp" width="256" height="256" alt="Sun:" />
+				<span class="light" style="--shape: url(/img/sun.webp)"></span>
+			</span>
 			<span class="tooltip-bottom sun">Lysevych Oleksandr</span>
 		</a>
 		<a href="https://Maryna.Lysevych.net/" target="_blank" rel="me noopener noreferrer">
-			<img src="/img/moon.webp" width="256" height="256" alt="Moon:" />
-			<span class="light" style="--shape: url(/img/moon.webp)"></span>
+			<span class="picture">
+				<img src="/img/moon.webp" width="256" height="256" alt="Moon:" />
+				<span class="light" style="--shape: url(/img/moon.webp)"></span>
+			</span>
 			<span class="tooltip-bottom moon">Maryna Lysevych</span>
 		</a>
 	</nav>
 
 	<a class="top-right-tooltip" href="https://berguvo.com/" target="_blank" rel="noopener">
-		<span class="top-right-image">
+		<span class="top-right-image picture">
 			<span class="logo-layer"></span>
 			<span class="paw-layer"></span>
 			<span class="light" style="--shape: url(/img/berguvo.svg)"></span>
@@ -555,14 +564,22 @@
 			});
 		});
 
-		// Start the light on pointing, tapping or focus; it runs to the end even if the pointer leaves.
-		document.querySelectorAll('.light').forEach(light => {
-			const picture = light.closest('a, main');
-			const shine = () => light.classList.add('shine');
-			picture.addEventListener('mouseenter', shine);
-			picture.addEventListener('touchstart', shine, { passive: true });
-			picture.addEventListener('focus', shine);
-			light.addEventListener('animationend', () => light.classList.remove('shine'));
+		// Tilt and light follow the mouse; touch keeps only the small press.
+		document.querySelectorAll('.picture').forEach(picture => {
+			const area = picture.closest('a, main');
+			const most = picture.closest('main') ? 15 : 22;
+			area.addEventListener('pointermove', (e) => {
+				if (e.pointerType !== 'mouse') return;
+				const box = area.getBoundingClientRect();
+				const x = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+				const y = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height));
+				picture.style.setProperty('--turn-y', `${(x - 0.5) * 2 * most}deg`);
+				picture.style.setProperty('--turn-x', `${(0.5 - y) * 2 * most}deg`);
+				picture.style.setProperty('--x', `${x * 100}%`);
+				picture.style.setProperty('--y', `${y * 100}%`);
+				picture.classList.add('tilted');
+			});
+			area.addEventListener('pointerleave', () => picture.classList.remove('tilted'));
 		});
 	</script>
 </body>
