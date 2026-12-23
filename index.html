@@ -373,14 +373,25 @@
 			}
 		}
 
-		/* A small, soft growth under the mouse, like the nod of the logo on the 404 page. */
-		@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		/* A small, soft growth: under the mouse, and on touch screens while the caption is shown. */
+		@media (prefers-reduced-motion: no-preference) {
 			.center-image,
 			.bottom-images a img,
 			.top-right-tooltip .top-right-image {
 				transition: scale 0.45s cubic-bezier(0.34, 1.5, 0.64, 1);
 			}
 
+			.tooltip:has(.visible) .center-image {
+				scale: 1.03;
+			}
+
+			.bottom-images a:has(.visible) img,
+			.top-right-tooltip:has(.visible) .top-right-image {
+				scale: 1.08;
+			}
+		}
+
+		@media (hover: hover) and (prefers-reduced-motion: no-preference) {
 			.center-image:hover {
 				scale: 1.03;
 			}
