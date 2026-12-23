@@ -322,6 +322,10 @@
 			.trail svg {
 				animation: print 7s calc(0.7s + var(--i) * 0.38s) infinite both;
 			}
+
+			.top-right-tooltip {
+				animation: arrive 7s calc(0.7s + var(--steps, 7) * 0.38s) infinite both;
+			}
 		}
 
 		@keyframes print {
@@ -329,6 +333,14 @@
 			2.5% { opacity: 1; scale: 0.92; animation-timing-function: ease-out; }
 			5%, 14% { opacity: 1; scale: 1; animation-timing-function: ease-in-out; }
 			42%, 100% { opacity: 0; scale: 1; }
+		}
+
+		/* The Berguvo icon gives a small nod when the prints reach it. */
+		@keyframes arrive {
+			0% { scale: 1; animation-timing-function: ease-out; }
+			3% { scale: 1.1; animation-timing-function: ease-in-out; }
+			6% { scale: 0.98; animation-timing-function: ease-in-out; }
+			9%, 100% { scale: 1; }
 		}
 
 
@@ -561,6 +573,7 @@
 				const y = points[at][1] + Math.cos(angle) * side;
 				return `<svg viewBox="0 0 1000 1000" width="${size}" height="${size}" style="--i:${i};left:${x - size / 2}px;top:${y - size / 2}px;rotate:${angle * 180 / Math.PI + 90}deg"><use href="#paw" /></svg>`;
 			}).join('');
+			document.querySelector('.top-right-tooltip').style.setProperty('--steps', count);
 		};
 		drawTrail();
 		window.addEventListener('resize', drawTrail);
