@@ -98,14 +98,12 @@
 			transform: translate(-50%, 0);
 		}
 
-		/* Light: one slow, soft pass of light over the picture that is pointed at. */
+		/* Light: one slow, soft pass of light over the picture that is pointed at. Once started, it always finishes. */
 		.light {
 			position: absolute;
 			inset: 0;
 			overflow: hidden;
 			pointer-events: none;
-			opacity: 0;
-			transition: opacity 0.9s ease;
 			-webkit-mask: var(--shape) center / 100% 100% no-repeat;
 			mask: var(--shape) center / 100% 100% no-repeat;
 		}
@@ -114,33 +112,16 @@
 			content: "";
 			position: absolute;
 			inset: -30% -75%;
-			background: linear-gradient(100deg, transparent 22%, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.2) 40%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0.05) 70%, transparent 78%);
+			background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 37%, rgba(255, 255, 255, 0.24) 44%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0.24) 56%, rgba(255, 255, 255, 0.06) 63%, transparent 70%);
 			transform: translateX(-62%);
-			transition: transform 0s 0.9s;
 		}
 
-		.tooltip-container:has(.visible) .light,
-		.tooltip-container a:focus-visible .light {
-			opacity: 1;
-			transition-duration: 0.3s;
+		.light.shine::before {
+			animation: shine 2.6s cubic-bezier(0.4, 0, 0.5, 1);
 		}
 
-		.tooltip-container:has(.visible) .light::before,
-		.tooltip-container a:focus-visible .light::before {
-			transform: translateX(62%);
-			transition: transform 2.6s cubic-bezier(0.4, 0, 0.5, 1);
-		}
-
-		@media (hover: hover) {
-			.tooltip-container:hover .light {
-				opacity: 1;
-				transition-duration: 0.3s;
-			}
-
-			.tooltip-container:hover .light::before {
-				transform: translateX(62%);
-				transition: transform 2.6s cubic-bezier(0.4, 0, 0.5, 1);
-			}
+		@keyframes shine {
+			to { transform: translateX(62%); }
 		}
 
 		@media (prefers-reduced-motion: reduce) {
@@ -348,6 +329,16 @@
 		};
 		drawTrail();
 		window.addEventListener('resize', drawTrail);
+
+		// Start the light on pointing, tapping or focus; it runs to the end even if the pointer leaves.
+		document.querySelectorAll('.light').forEach(light => {
+			const picture = light.closest('a, main');
+			const shine = () => light.classList.add('shine');
+			picture.addEventListener('mouseenter', shine);
+			picture.addEventListener('touchstart', shine, { passive: true });
+			picture.addEventListener('focus', shine);
+			light.addEventListener('animationend', () => light.classList.remove('shine'));
+		});
 	</script>
 </body>
 
