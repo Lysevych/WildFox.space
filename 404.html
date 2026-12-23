@@ -35,11 +35,6 @@
 			left: 50%;
 			transform: translate(-50%, -50%);
 			border-radius: 10px;
-			transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-		}
-
-		.image-box:hover {
-			transform: translate(-50%, -50%) scale(1.1);
 		}
 
 		.main-image {
@@ -61,6 +56,7 @@
 
 		.tooltip-container a {
 			display: block;
+			position: relative;
 		}
 
 		.tooltip-container a:focus {
@@ -81,34 +77,70 @@
 			transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 		}
 
-		.bottom-image:hover {
-			transform: scale(1.1);
-		}
-
 		.tooltip-text {
 			position: absolute;
 			bottom: 100%;
 			left: 50%;
-			margin-bottom: 16px;
-			background-color: #6e6e6e;
-			color: #ffffff;
-			padding: 9px 16px;
-			border-radius: 16px;
+			margin-bottom: 20px;
+			color: #555555;
 			font-size: 15px;
+			line-height: 1.4;
 			white-space: nowrap;
-			box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 			opacity: 0;
-			transform: translateX(-50%) scale(0.3);
-			transform-origin: 50% 100%;
+			transform: translate(-50%, 6px);
 			pointer-events: none;
-			transition: opacity 0.2s ease, transform 0.25s ease-in;
+			transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 		}
 
 		.tooltip-text.visible,
 		.tooltip-container:focus-within .tooltip-text {
 			opacity: 1;
-			transform: translateX(-50%) scale(1);
-			transition: opacity 0.2s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+			transform: translate(-50%, 0);
+		}
+
+		/* Light: one slow, soft pass of light over the picture that is pointed at. */
+		.light {
+			position: absolute;
+			inset: 0;
+			overflow: hidden;
+			pointer-events: none;
+			opacity: 0;
+			transition: opacity 0.9s ease;
+			-webkit-mask: var(--shape) center / 100% 100% no-repeat;
+			mask: var(--shape) center / 100% 100% no-repeat;
+		}
+
+		.light::before {
+			content: "";
+			position: absolute;
+			inset: -30% -75%;
+			background: linear-gradient(100deg, transparent 22%, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.2) 40%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0.05) 70%, transparent 78%);
+			transform: translateX(-62%);
+			transition: transform 0s 0.9s;
+		}
+
+		.tooltip-container:has(.visible) .light,
+		.tooltip-container a:focus-visible .light {
+			opacity: 1;
+			transition-duration: 0.3s;
+		}
+
+		.tooltip-container:has(.visible) .light::before,
+		.tooltip-container a:focus-visible .light::before {
+			transform: translateX(62%);
+			transition: transform 2.6s cubic-bezier(0.4, 0, 0.5, 1);
+		}
+
+		@media (hover: hover) {
+			.tooltip-container:hover .light {
+				opacity: 1;
+				transition-duration: 0.3s;
+			}
+
+			.tooltip-container:hover .light::before {
+				transform: translateX(62%);
+				transition: transform 2.6s cubic-bezier(0.4, 0, 0.5, 1);
+			}
 		}
 
 		@media (prefers-reduced-motion: reduce) {
@@ -116,12 +148,8 @@
 				transition: none !important;
 			}
 
-			.image-box:hover {
-				transform: translate(-50%, -50%);
-			}
-
-			.bottom-image:hover {
-				transform: none;
+			.light {
+				display: none;
 			}
 		}
 		html {
@@ -142,14 +170,6 @@
 		}
 
 		@media (hover: none) {
-			.image-box:hover {
-				transform: translate(-50%, -50%);
-			}
-
-			.bottom-image:hover {
-				transform: none;
-			}
-
 			.bottom-image:active {
 				transform: scale(0.94);
 				transition-duration: 0.15s;
@@ -225,6 +245,10 @@
 			.tooltip-container a:focus-visible {
 				outline-color: #999999;
 			}
+
+			.tooltip-text {
+				color: #bdbdbd;
+			}
 		}
 	</style>
 </head>
@@ -254,6 +278,7 @@
 		<div class="tooltip-text" id="tooltip" aria-hidden="true">Homepage</div>
 		<a href="https://wildfox.space/" id="tooltipLink" aria-label="Homepage">
 			<img class="bottom-image" src="/img/logo.webp" width="900" height="900" alt="WildFox logo">
+			<span class="light" style="--shape: url(/img/logo.webp)"></span>
 		</a>
 	</div>
 
