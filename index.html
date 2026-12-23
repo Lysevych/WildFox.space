@@ -109,6 +109,7 @@
 		}
 
 		.tooltip {
+			cursor: default; /* not a link */
 			position: fixed;
 			top: 40%;
 			left: 50%;
@@ -122,8 +123,6 @@
 		.center-image {
 			width: 100%;
 			height: auto;
-			cursor: pointer;
-			transition: transform 0.4s ease;
 			display: block;
 		}
 
@@ -173,7 +172,6 @@
 			width: 100%;
 			height: auto;
 			cursor: pointer;
-			transition: transform 0.4s ease;
 			display: block;
 		}
 
@@ -204,67 +202,9 @@
 
 		.top-right-image {
 			width: 100%;
-			height: 0;
-			padding-bottom: 100%;
+			height: auto;
 			cursor: pointer;
-			transition: transform 0.4s ease;
 			display: block;
-			position: relative;
-		}
-
-		.logo-layer,
-		.paw-layer {
-			position: absolute;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
-			background-size: contain;
-			background-repeat: no-repeat;
-			background-position: center;
-			animation: 7s cubic-bezier(0.4, 0, 0.2, 1) 3s infinite both;
-		}
-
-		.logo-layer {
-			background-image: url('/img/berguvo.svg');
-			animation-name: logo-swap;
-		}
-
-		.paw-layer {
-			background-image: url('/img/paw.svg');
-			background-size: 80%;
-			opacity: 0;
-			animation-name: paw-swap;
-		}
-
-		/* Every 7 s the logo gently blurs away and the paw pops in, then they swap back. */
-		@keyframes logo-swap {
-			0%, 60% { opacity: 1; transform: scale(1); filter: none; }
-			67% { opacity: 0; transform: scale(0.5); filter: blur(6px); }
-			86% { opacity: 0; transform: scale(0.5); filter: blur(6px); }
-			94% { opacity: 1; transform: scale(1.08); filter: none; }
-			100% { opacity: 1; transform: scale(1); filter: none; }
-		}
-
-		@keyframes paw-swap {
-			0%, 63% { opacity: 0; transform: scale(0.5) rotate(-25deg); filter: blur(6px); }
-			71% { opacity: 1; transform: scale(1.12) rotate(6deg); filter: none; }
-			75% { opacity: 1; transform: scale(1) rotate(0deg); filter: none; }
-			81% { opacity: 1; transform: scale(1) rotate(0deg); filter: none; }
-			89%, 100% { opacity: 0; transform: scale(0.5) rotate(20deg); filter: blur(6px); }
-		}
-
-		/* While pointed at or focused, show the logo still. */
-		.top-right-tooltip:hover .logo-layer,
-		.top-right-tooltip:focus-visible .logo-layer {
-			animation: none;
-			opacity: 1;
-		}
-
-		.top-right-tooltip:hover .paw-layer,
-		.top-right-tooltip:focus-visible .paw-layer {
-			animation: none;
-			opacity: 0;
 		}
 
 		.tooltip-text-top-right {
@@ -287,10 +227,6 @@
 			* {
 				transition: none !important;
 				animation: none !important;
-			}
-
-			.picture {
-				transform: none !important;
 			}
 		}
 
@@ -341,32 +277,34 @@
 			}
 		}
 
-		/* Tilt and light: the picture turns a little after the cursor, with a soft glow under it. */
-		.picture {
-			display: block;
-			position: relative;
-			transition: transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1);
-		}
-
-		.picture.tilted {
-			transform: perspective(600px) rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg)) scale(1.05);
-			transition: transform 0.2s ease-out;
-		}
-
-		.light {
-			position: absolute;
-			inset: 0;
+		/* Paw prints walk from the logo to the Berguvo icon and slowly fade (placed by the script below). */
+		.trail {
+			position: fixed;
+			top: 0;
+			left: 0;
 			pointer-events: none;
-			opacity: 0;
-			transition: opacity 0.4s ease;
-			background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.12) 45%, transparent 65%);
-			-webkit-mask: var(--shape) center / 100% 100% no-repeat;
-			mask: var(--shape) center / 100% 100% no-repeat;
+			color: #858585;
 		}
 
-		.tilted .light {
-			opacity: 1;
+		.trail svg {
+			position: absolute;
+			overflow: visible;
+			fill: currentColor;
 		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			.trail svg {
+				animation: print 7s calc(0.7s + var(--i) * 0.38s) infinite both;
+			}
+		}
+
+		@keyframes print {
+			0% { opacity: 0; scale: 1.3; animation-timing-function: ease-in; }
+			2.5% { opacity: 1; scale: 0.92; animation-timing-function: ease-out; }
+			5%, 14% { opacity: 1; scale: 1; animation-timing-function: ease-in-out; }
+			42%, 100% { opacity: 0; scale: 1; }
+		}
+
 
 		/* Phones and tablets */
 		html {
@@ -410,17 +348,6 @@
 			}
 		}
 
-		/* Touch screens: a small press under the finger. */
-		@media (hover: none) {
-			.center-image:active,
-			.social-icon:active,
-			.top-right-image:active,
-			.bottom-images img:active {
-				transform: scale(0.94);
-				transition-duration: 0.15s;
-			}
-		}
-
 		/* Dark look, when the device asks for it. */
 		@media (prefers-color-scheme: dark) {
 			html,
@@ -441,48 +368,34 @@
 			.social-icon {
 				filter: grayscale(100%) brightness(1.3);
 			}
-
-			.paw-layer {
-				background-image: url('/img/paw-dark.svg');
-			}
 		}
 	</style>
 </head>
 
 <body>
 	<main class="tooltip">
-		<span class="picture">
-			<img class="center-image" src="/img/logo.webp" width="900" height="900" alt="WildFox family logo" />
-			<span class="light" style="--shape: url(/img/logo.webp)"></span>
-		</span>
+		<img class="center-image" src="/img/logo.webp" width="900" height="900" alt="WildFox family logo" />
 		<div class="tooltip-text-main" id="tooltip">by Maryna Lysevych<br>& Lysevych Oleksandr<br>© 2015–<span class="year">2026</span></div>
 	</main>
 
 	<nav class="bottom-images" aria-label="Family websites">
 		<a href="https://lysevych.net/" target="_blank" rel="me noopener noreferrer">
-			<span class="picture">
-				<img src="/img/sun.webp" width="256" height="256" alt="Sun:" />
-				<span class="light" style="--shape: url(/img/sun.webp)"></span>
-			</span>
+			<img src="/img/sun.webp" width="256" height="256" alt="Sun:" />
 			<span class="tooltip-bottom sun">Lysevych Oleksandr</span>
 		</a>
 		<a href="https://Maryna.Lysevych.net/" target="_blank" rel="me noopener noreferrer">
-			<span class="picture">
-				<img src="/img/moon.webp" width="256" height="256" alt="Moon:" />
-				<span class="light" style="--shape: url(/img/moon.webp)"></span>
-			</span>
+			<img src="/img/moon.webp" width="256" height="256" alt="Moon:" />
 			<span class="tooltip-bottom moon">Maryna Lysevych</span>
 		</a>
 	</nav>
 
 	<a class="top-right-tooltip" href="https://berguvo.com/" target="_blank" rel="noopener">
-		<span class="top-right-image picture">
-			<span class="logo-layer"></span>
-			<span class="paw-layer"></span>
-			<span class="light" style="--shape: url(/img/berguvo.svg)"></span>
-		</span>
+		<img class="top-right-image" src="/img/berguvo.svg" width="1000" height="1000" alt="Berguvo" />
 		<span class="tooltip-text-top-right" id="tooltip-top-right">Where my money goes...</span>
 	</a>
+
+	<div class="trail" aria-hidden="true"></div>
+	<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="paw" d="M 644 83 C 642 83 640 83 638 84 C 567 96 528 175 522 244 C 514 306 540 387 607 401 C 616 402 626 402 636 399 C 715 371 751 273 739 192 C 736 140 698 83 644 83 Z M 342 87 C 297 88 263 134 256 178 C 241 265 279 373 366 401 C 374 402 383 403 391 401 C 450 391 475 323 472 267 C 471 194 434 110 361 89 C 354 87 348 87 342 87 Z M 837 333 C 760 338 707 418 700 492 C 690 545 717 617 776 621 C 858 620 914 529 916 451 C 921 399 892 336 837 333 Z M 166 351 C 133 351 101 371 91 405 C 62 497 119 614 213 633 C 252 640 287 609 297 572 C 317 491 275 398 203 361 C 192 354 179 351 166 351 Z M 509 516 C 446 516 381 550 339 600 C 295 658 258 726 244 800 C 226 853 266 914 320 915 C 386 917 443 870 508 866 C 563 857 613 887 663 907 C 705 926 764 919 786 871 C 803 823 778 771 757 728 C 714 659 669 585 599 542 C 572 524 541 516 509 516 Z" /></svg>
 
 	<script>
 		document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
@@ -564,23 +477,43 @@
 			});
 		});
 
-		// Tilt and light follow the mouse; touch keeps only the small press.
-		document.querySelectorAll('.picture').forEach(picture => {
-			const area = picture.closest('a, main');
-			const most = picture.closest('main') ? 15 : 22;
-			area.addEventListener('pointermove', (e) => {
-				if (e.pointerType !== 'mouse') return;
-				const box = area.getBoundingClientRect();
-				const x = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
-				const y = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height));
-				picture.style.setProperty('--turn-y', `${(x - 0.5) * 2 * most}deg`);
-				picture.style.setProperty('--turn-x', `${(0.5 - y) * 2 * most}deg`);
-				picture.style.setProperty('--x', `${x * 100}%`);
-				picture.style.setProperty('--y', `${y * 100}%`);
-				picture.classList.add('tilted');
+		// Lay the paw prints on a curve from the logo's edge up to the Berguvo icon, as many as fit.
+		const trail = document.querySelector('.trail');
+		const drawTrail = () => {
+			const logo = document.querySelector('.center-image').getBoundingClientRect();
+			const icon = document.querySelector('.top-right-image').getBoundingClientRect();
+			const cx = logo.left + logo.width / 2;
+			const cy = logo.top + logo.height / 2;
+			const endX = icon.left + icon.width / 2;
+			const endY = icon.bottom + 8;
+			const away = Math.hypot(endX - cx, endY - cy);
+			const edge = logo.width * 0.42 + 10;
+			const startX = cx + (endX - cx) / away * edge;
+			const startY = cy + (endY - cy) / away * edge;
+			// The curve leaves the logo sideways and comes to the icon from below, clear of its caption.
+			const bendX = endX;
+			const bendY = startY + (endY - startY) * 0.2;
+			const points = Array.from({ length: 201 }, (_, i) => {
+				const t = i / 200;
+				return [(1 - t) ** 2 * startX + 2 * t * (1 - t) * bendX + t * t * endX, (1 - t) ** 2 * startY + 2 * t * (1 - t) * bendY + t * t * endY];
 			});
-			area.addEventListener('pointerleave', () => picture.classList.remove('tilted'));
-		});
+			const along = [0];
+			for (let i = 1; i < points.length; i++) along.push(along[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+			const length = along[200];
+			const count = Math.max(3, Math.min(11, Math.round(length / (length < 220 ? 36 : 56))));
+			const step = length / count;
+			const size = Math.max(18, Math.min(36, step * 0.46));
+			trail.innerHTML = Array.from({ length: count }, (_, i) => {
+				const at = Math.min(199, Math.max(1, along.findIndex(d => d >= step * (i + 0.5))));
+				const angle = Math.atan2(points[at + 1][1] - points[at - 1][1], points[at + 1][0] - points[at - 1][0]);
+				const side = (i % 2 ? 1 : -1) * size * 0.38;
+				const x = points[at][0] - Math.sin(angle) * side;
+				const y = points[at][1] + Math.cos(angle) * side;
+				return `<svg viewBox="0 0 1000 1000" width="${size}" height="${size}" style="--i:${i};left:${x - size / 2}px;top:${y - size / 2}px;rotate:${angle * 180 / Math.PI + 90}deg"><use href="#paw" /></svg>`;
+			}).join('');
+		};
+		drawTrail();
+		window.addEventListener('resize', drawTrail);
 	</script>
 </body>
 
