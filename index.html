@@ -454,7 +454,7 @@
 			}
 		}
 
-		/* The paw prints follow the weather: faint in the snow, wet in the rain, warm, moonlit or lost in the mist. */
+		/* The paw prints follow the weather: pressed into the snow, wet in the rain, moonlit or lost in the mist. */
 		.trail .print {
 			display: none;
 		}
@@ -486,10 +486,6 @@
 
 		.trail[data-weather="rain"] {
 			color: #939393;
-		}
-
-		.trail[data-weather="sun"] {
-			color: #c0934a;
 		}
 
 		.trail[data-weather="night"] {
@@ -1060,8 +1056,8 @@
 				const breath = 1 + 0.12 * Math.sin(clock * 0.6);
 
 				if (scene.clear && !scene.night && !moon) {
-					const c = dark ? '255,190,95' : '255,186,70';
-					const strength = scene.clear * (sun ? 0.75 : 0.42) * breath;
+					const c = '255,255,255';
+					const strength = scene.clear * (sun ? 0.5 : dark ? 0.24 : 0.34) * breath;
 					const light = ink.createRadialGradient(14 + w * 0.15, 14, 0, 14 + w * 0.15, 14, w * (sun ? 1.5 : 1.1));
 					light.addColorStop(0, `rgba(${c},${strength})`);
 					light.addColorStop(1, `rgba(${c},${sun ? strength * 0.4 : 0})`);
@@ -1184,21 +1180,20 @@
 			pen.clearRect(0, 0, skyW, skyH);
 			const long = Math.hypot(skyW, skyH);
 
-			// The light: a warm sun at the upper left by day, a deeper grey by night or under clouds.
+			// The light: a white sun at the upper left by day, a deeper grey by night or under clouds.
 			const wash = pen.createLinearGradient(0, 0, 0, skyH);
 			const tint = scene.night ? (dark ? '90,90,90' : '136,136,136') : (dark ? '138,138,138' : '143,143,143');
-			const depth = scene.thunder ? (dark ? 0.12 : 0.42) : scene.night ? 0.24 : scene.clear ? 0.1 : 0.17;
+			const depth = scene.thunder ? (dark ? 0.12 : 0.42) : scene.clear && !scene.night && !dark && !scene.snow ? 0.1 * (1 - scene.clear) : scene.night ? 0.24 : scene.clear ? 0.1 : 0.17;
 			wash.addColorStop(0, `rgba(${tint},${depth})`);
 			wash.addColorStop(1, `rgba(${tint},${depth * (!dark && scene.snow ? 0.9 : !dark && scene.thunder ? 0.45 : 0.15)})`);
 			pen.fillStyle = wash;
 			pen.fillRect(0, 0, skyW, skyH);
 			if (scene.clear && !scene.night) {
-				const sun = pen.createRadialGradient(skyW * 0.12, 0, 0, skyW * 0.12, 0, long * 0.75);
-				const strength = scene.clear * (dark ? 0.2 : 0.42) * (1 + 0.06 * Math.sin(clock * 0.5));
-				const c = dark ? '255,196,110' : '255,204,102';
-				sun.addColorStop(0, `rgba(${c},${strength})`);
-				sun.addColorStop(0.45, `rgba(${c},${strength * 0.3})`);
-				sun.addColorStop(1, `rgba(${c},0)`);
+				// No colour: on a dark page it is a soft white glow, on a white one the page gets a little greyer away from it.
+				const sun = pen.createRadialGradient(skyW * 0.12, 0, 0, skyW * 0.12, 0, long * (dark ? 0.75 : 1));
+				const strength = scene.clear * (1 + 0.06 * Math.sin(clock * 0.5));
+				const c = dark ? '235,235,235' : '120,120,120';
+				for (const [at, a] of dark ? [[0, 0.2], [0.2, 0.12], [0.5, 0.045], [1, 0]] : [[0, 0], [0.12, 0], [0.4, 0.085], [0.75, 0.17], [1, 0.21]]) sun.addColorStop(at, `rgba(${c},${a * strength})`);
 				pen.fillStyle = sun;
 				pen.fillRect(0, 0, skyW, skyH);
 			}
@@ -1309,7 +1304,7 @@
 			scene = readSymbol(code, wind);
 			setSky();
 			sky.classList.add('ready');
-			trail.dataset.weather = scene.snow ? 'snow' : scene.rain ? 'rain' : scene.fog ? 'fog' : scene.night ? 'night' : scene.clear ? 'sun' : '';
+			trail.dataset.weather = scene.snow ? 'snow' : scene.rain ? 'rain' : scene.fog ? 'fog' : scene.night ? 'night' : '';
 			cancelAnimationFrame(frame);
 			if (!calm.matches) frame = requestAnimationFrame(playSky);
 		};
