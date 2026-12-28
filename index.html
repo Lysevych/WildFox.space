@@ -1006,7 +1006,7 @@
 					s.x += s.vx * dt;
 					s.y += s.vy * dt;
 					if (s.vy > 0 && icons.some(icon => icon.w && (touchIcon(icon, s.x, s.y) || { gap: 1 }).gap < 0)) s.age = s.long; // it has fallen back onto an icon
-					const a = Math.atan2(s.vy, s.vx), tail = s.size * 2.2 + Math.hypot(s.vx, s.vy) * 0.05;
+					const a = Math.atan2(s.vy, s.vx), tail = s.size * 2 + Math.hypot(s.vx, s.vy) * 0.025;
 					pen.globalAlpha = 0.5 * fade;
 					pen.beginPath();
 					pen.arc(s.x, s.y, s.size, a - 1.57, a + 1.57);
@@ -1239,18 +1239,20 @@
 				d.y += fall / skyH;
 				d.x += fall * slant / skyW;
 				const x = wrap(d.x, -0.2, 1.05) * skyW, y = d.y * skyH;
-				const len = 8 + 19 * d.z;
+				const len = 5 + 7 * d.z;
 				if (dt && !d.stop) splashIcons(d, x, y, fall, slant);
 				if (d.y > 1.05 || d.stop && y - len > d.stop[1]) {
 					Object.assign(d, { x: r(-0.2, 1), y: -0.05, stop: null });
 					continue;
 				}
-				// A falling drop is seen as a streak: fullest at its head, thinning out to nothing above.
+				// A small soft drop: a round belly that narrows gently towards the top, without a long tail.
 				pen.globalAlpha = 0.13 + 0.27 * d.z;
 				pen.beginPath();
-				const [hx, hy] = d.stop || [x, y], thick = (0.45 + 0.7 * d.z) * Math.min(1, (hy - y + len) / len);
+				const [hx, hy] = d.stop || [x, y], thick = (0.6 + 0.7 * d.z) * Math.min(1, (hy - y + len) / len);
+				const tx = x - len * slant, ty = y - len, mid = (hy - ty) * 0.45, lean = mid * slant;
 				pen.arc(hx, hy, thick, 0, Math.PI);
-				pen.lineTo(x - len * slant, y - len);
+				pen.bezierCurveTo(hx - thick - lean, hy - mid, tx - thick * 0.35, ty, tx, ty);
+				pen.bezierCurveTo(tx + thick * 0.35, ty, hx + thick - lean, hy - mid, hx + thick, hy);
 				pen.fill();
 			}
 			drawSplashes(dt);
