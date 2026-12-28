@@ -1332,20 +1332,37 @@
 			return up < Math.sin(-0.833 * rad);
 		};
 
+		let asked = 0, shown = '';
+
 		const askWeather = async () => {
+			asked = Date.now();
 			try {
 				const answer = await fetch('https://raw.githubusercontent.com/Lysevych/Lysevych.net/weather/weather.json');
 				if (!answer.ok) return;
-				const { time, zones } = await answer.json();
-				if (Date.now() / 1000 - time > 4 * 3600) return; // too old to be true
+				const { time, from, step, codes, zones } = await answer.json();
+				const now = Date.now() / 1000;
 				// The visitor's region is the name of the device's time zone; without a match it is Vilnius.
 				const find = (name) => typeof zones[name] === 'string' ? zones[zones[name]] : zones[name];
-				const [code, wind, lat, lon] = find(Intl.DateTimeFormat().resolvedOptions().timeZone) || find('Europe/Vilnius');
-				showWeather(code + (isNight(lat, lon) ? '_night' : '_day'), wind);
+				let [code, wind, lat, lon, words, winds] = find(Intl.DateTimeFormat().resolvedOptions().timeZone) || find('Europe/Vilnius');
+				// The file is renewed every hour or so; when it is late, the outlook it carries for two days takes over.
+				if (now - time > 5400) {
+					const at = Math.round((now - from) / step);
+					if (!words?.[at]) return;
+					code = codes[parseInt(words[at], 36)];
+					wind = parseInt(winds[at], 36);
+				}
+				const symbol = code + (isNight(lat, lon) ? '_night' : '_day');
+				if (symbol === shown) return; // the same weather plays on undisturbed
+				shown = symbol;
+				showWeather(symbol, wind);
 			} catch { /* no weather: the page stays as it is */ }
 		};
 		askWeather();
-		setInterval(askWeather, 30 * 60 * 1000);
+		setInterval(askWeather, 15 * 60 * 1000);
+		// A page left in the background sleeps, so it asks again as soon as someone returns to it.
+		document.addEventListener('visibilitychange', () => {
+			if (!document.hidden && Date.now() - asked > 5 * 60 * 1000) askWeather();
+		});
 		window.addEventListener('resize', setSky);
 		matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setSky);
 	</script>
