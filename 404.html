@@ -490,7 +490,7 @@
 				// White snow on the lower icons needs a greyer sky behind it on a light page.
 				low: many(scene.snow && !dark ? 5 : 0, (_, i) => ({ x: i * 0.28 - 0.3, y: r(0.62, 0.82), w: big * r(0.9, 1.4), v: r(0.5, 1), a: r(0.6, 1) })),
 				fog: many(scene.fog ? 9 : 0, (_, i) => ({ x: r(-0.5, 0.8), y: i / 8, w: big * r(1.4, 2.2), v: r(-1, 1), a: r(0.6, 1) })),
-				rain: many(scene.rain * 170 * room, () => ({ x: r(-0.2, 1), y: r(0, 1), z: 0.25 + 0.75 * r(0, 1) ** 1.6 })), // most drops are far away: small, faint and slow
+				rain: many((scene.rain && Math.min(1.5, Math.max(0.6, scene.rain))) * 115 * Math.min(2, Math.max(0.35, skyW * skyH / 900000)), () => ({ x: r(-0.2, 1), y: r(0, 1), z: 0.25 + 0.75 * r(0, 1) ** 1.6 })), // most drops are far away: small, faint and slow
 				splash: [],
 				flash: null,
 				calm: 2, // seconds until the next lightning
@@ -666,9 +666,9 @@
 					if (!hit || hit.gap > 0 || hit.gap < -6) continue; // deeper means that it was already behind the icon
 					d.stop = [px, py];
 					const flat = hit.ny < -0.62;
-					for (let i = Math.round(r(0.6, 1.4) + d.z * 2.4); i--;) {
-						const force = r(0.35, 1) * (0.55 + 0.6 * d.z), off = 82 * force, along = r(-58, 58) * force;
-						bits.splash.push({ x: px, y: py, vx: hit.nx * off - hit.ny * along, vy: hit.ny * off + hit.nx * along + (flat ? 0 : 70), size: r(0.35, 0.6) + 0.35 * d.z * r(0, 1), age: 0, long: r(0.4, 0.65), pull: 330 });
+					for (let i = Math.round(r(0.5, 1.3) + d.z * 1.5); i--;) {
+						const force = r(0.35, 1) * (0.55 + 0.6 * d.z), off = 52 * force, along = r(-38, 38) * force;
+						bits.splash.push({ x: px, y: py, vx: hit.nx * off - hit.ny * along, vy: hit.ny * off + hit.nx * along + (flat ? 0 : 40), size: r(0.5, 0.8) + 0.45 * d.z * r(0, 1), age: 0, long: r(0.4, 0.65), pull: 200 });
 					}
 					if (flat) bits.splash.push({ x: px, icon, age: 0, long: 0.5 + 0.6 * d.z });
 					return;
@@ -980,23 +980,23 @@
 
 			for (const icon of icons) icon.box = icon.img.getBoundingClientRect();
 			// The wind comes in slow, uneven gusts.
-			const slant = (0.04 + scene.wind * 0.02) * (1 + 0.22 * Math.sin(clock * 0.37) + 0.13 * Math.sin(clock * 0.91 + 1));
+			const slant = (0.03 + scene.wind * 0.013) * (1 + 0.22 * Math.sin(clock * 0.37) + 0.13 * Math.sin(clock * 0.91 + 1));
 			pen.fillStyle = dark ? '#c4c4c4' : '#757575';
 			for (const d of bits.rain) {
-				const fall = (330 + 560 * d.z) * dt;
+				const fall = (210 + 300 * d.z) * dt;
 				d.y += fall / skyH;
 				d.x += fall * slant / skyW;
 				const x = wrap(d.x, -0.2, 1.05) * skyW, y = d.y * skyH;
-				const len = 7 + 25 * d.z;
+				const len = 8 + 19 * d.z;
 				if (dt && !d.stop) splashIcons(d, x, y, fall, slant);
 				if (d.y > 1.05 || d.stop && y - len > d.stop[1]) {
 					Object.assign(d, { x: r(-0.2, 1), y: -0.05, stop: null });
 					continue;
 				}
 				// A falling drop is seen as a streak: fullest at its head, thinning out to nothing above.
-				pen.globalAlpha = 0.14 + 0.36 * d.z;
+				pen.globalAlpha = 0.13 + 0.27 * d.z;
 				pen.beginPath();
-				const [hx, hy] = d.stop || [x, y], thick = (0.25 + 0.45 * d.z) * Math.min(1, (hy - y + len) / len);
+				const [hx, hy] = d.stop || [x, y], thick = (0.45 + 0.7 * d.z) * Math.min(1, (hy - y + len) / len);
 				pen.arc(hx, hy, thick, 0, Math.PI);
 				pen.lineTo(x - len * slant, y - len);
 				pen.fill();
