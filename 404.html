@@ -247,78 +247,10 @@
 			}
 		}
 
-		/* The paw prints follow the weather: pressed into the snow, wet in the rain, moonlit or lost in the mist. */
-		.trail .print {
-			display: none;
-		}
-
-		/* The paw stays as it always is; the snow gives way around it: a soft slope, shaded at the upper left and lit on the far side. */
-		.trail[data-weather="snow"] .print {
-			display: inline;
-			transform-origin: 500px 500px;
-			transform: rotate(calc(-1 * var(--a)));
-		}
-
-		.print use {
-			stroke: currentColor;
-			stroke-width: 540px;
-			stroke-linejoin: round;
-			transform-origin: 500px 500px;
-			transform: rotate(var(--a));
-		}
-
-		.press-light {
-			flood-color: #ffffff;
-			flood-opacity: 0.37;
-		}
-
-		.press-shade {
-			flood-color: #000000;
-			flood-opacity: 0.06;
-		}
-
-		.trail[data-weather="rain"] {
-			color: #939393;
-		}
-
-		.trail[data-weather="night"] {
-			color: #6b6b6b;
-		}
-
-		.trail[data-weather="fog"] {
-			color: rgba(133, 133, 133, 0.4);
-		}
-
-		@media (prefers-reduced-motion: no-preference) {
-			.trail[data-weather="rain"] svg {
-				animation-name: print-wet;
-			}
-		}
-
-		/* The rain washes a print away sooner. */
-		@keyframes print-wet {
-			0% { opacity: 0; scale: 1.3; animation-timing-function: ease-in; }
-			2.5% { opacity: 1; scale: 0.92; animation-timing-function: ease-out; }
-			5%, 12% { opacity: 1; scale: 1; animation-timing-function: ease-in-out; }
-			32%, 100% { opacity: 0; scale: 1; }
-		}
-
 		/* Dark look, when the device asks for it. */
 		@media (prefers-color-scheme: dark) {
 			html {
 				--dark: 1;
-			}
-
-			.trail[data-weather="night"] {
-				color: #8c8c8c;
-			}
-
-			.press-light {
-				flood-opacity: 0.036;
-			}
-
-			.press-shade {
-				flood-opacity: 0.21;
 			}
 
 			body {
@@ -348,7 +280,6 @@
 					<stop offset="1" stop-color="#666666" />
 				</linearGradient>
 				<path id="paw" d="M 644 83 C 642 83 640 83 638 84 C 567 96 528 175 522 244 C 514 306 540 387 607 401 C 616 402 626 402 636 399 C 715 371 751 273 739 192 C 736 140 698 83 644 83 Z M 342 87 C 297 88 263 134 256 178 C 241 265 279 373 366 401 C 374 402 383 403 391 401 C 450 391 475 323 472 267 C 471 194 434 110 361 89 C 354 87 348 87 342 87 Z M 837 333 C 760 338 707 418 700 492 C 690 545 717 617 776 621 C 858 620 914 529 916 451 C 921 399 892 336 837 333 Z M 166 351 C 133 351 101 371 91 405 C 62 497 119 614 213 633 C 252 640 287 609 297 572 C 317 491 275 398 203 361 C 192 354 179 351 166 351 Z M 509 516 C 446 516 381 550 339 600 C 295 658 258 726 244 800 C 226 853 266 914 320 915 C 386 917 443 870 508 866 C 563 857 613 887 663 907 C 705 926 764 919 786 871 C 803 823 778 771 757 728 C 714 659 669 585 599 542 C 572 524 541 516 509 516 Z" />
-				<filter id="press" x="-140%" y="-140%" width="380%" height="380%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="-64" dy="-86" /><feGaussianBlur stdDeviation="155" result="near" /><feFlood class="press-shade" /><feComposite in2="near" operator="in" result="shade" /><feOffset in="SourceAlpha" dx="76" dy="102" /><feGaussianBlur stdDeviation="145" result="far" /><feFlood class="press-light" /><feComposite in2="far" operator="in" result="light" /><feMerge><feMergeNode in="shade" /><feMergeNode in="light" /></feMerge></filter>
 			</defs>
 			<g fill="none" stroke="url(#grey)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
 				<path d="M 218 75 L 64 304 H 291 M 218 204 V 397" />
@@ -427,7 +358,7 @@
 				const turn = 2 * Math.PI * y / length;
 				const x = swing * Math.sin(turn) + (i % 2 ? 1 : -1) * size * 0.38;
 				const angle = 180 - Math.atan(swing * Math.cos(turn) * 2 * Math.PI / length) * 180 / Math.PI;
-				return `<svg viewBox="0 0 1000 1000" width="${size}" height="${size}" style="--i:${i};--a:${angle}deg;left:${x - size / 2}px;top:${start + y - size / 2}px;rotate:${angle}deg"><g class="print" filter="url(#press)"><use href="#paw" /></g><use href="#paw" /></svg>`;
+				return `<svg viewBox="0 0 1000 1000" width="${size}" height="${size}" style="--i:${i};left:${x - size / 2}px;top:${start + y - size / 2}px;rotate:${angle}deg"><use href="#paw" /></svg>`;
 			}).join('');
 			tooltipContainer.style.setProperty('--steps', count);
 		};
@@ -440,7 +371,7 @@
 		const calm = matchMedia('(prefers-reduced-motion: reduce)');
 		let scene = null;
 		let bits = {};
-		let skyW = 0, skyH = 0, dark = false, frame = 0, last = 0, clock = 0, steps = [];
+		let skyW = 0, skyH = 0, dark = false, frame = 0, last = 0, clock = 0;
 
 		// "heavysnowshowers_day" and the like become a few simple amounts.
 		const readSymbol = (code, wind) => {
@@ -497,7 +428,6 @@
 				snow: many(scene.snow * 90 * room, () => ({ x: r(0, 1), y: r(0, 1), z: r(0.35, 1), p: r(0, 6.3), end: r(0.82, 1.2), melt: 0 })),
 				stars: many(scene.night ? scene.clear * 90 * room : 0, () => ({ x: r(0, 1), y: r(0, 0.85), z: r(0.5, 1.2), p: r(0, 6.3) }))
 			};
-			steps = [...trail.children].map(s => [trail.offsetLeft + parseFloat(s.style.left) + s.clientWidth / 2, trail.offsetTop + parseFloat(s.style.top) + s.clientHeight / 2]);
 			setIcons();
 			drawSky(0);
 		};
@@ -676,25 +606,6 @@
 			}
 		};
 
-		// On wet ground one tiny drop now and then hops from under a paw at the moment it lands.
-		const splashSteps = () => {
-			[...trail.children].forEach((paw, i) => {
-				const walk = paw.getAnimations()[0];
-				if (!walk || !steps[i]) return;
-				const { delay, duration } = walk.effect.getTiming();
-				const now = (walk.currentTime - delay) / duration - 0.025; // the paw touches the ground at 2.5 %
-				const lap = Math.floor(now);
-				if (lap >= 0 && lap !== paw.lap && now - lap < 0.03) {
-					const [x, y] = steps[i], size = paw.clientWidth;
-					if (r(0, 1) < 0.4) {
-						const a = r(-3, -0.14), off = r(10, 20); // up or to the side
-						bits.splash.push({ x: x + Math.cos(a) * size * 0.42, y: y + Math.sin(a) * size * 0.36, vx: Math.cos(a) * off, vy: Math.sin(a) * off * 0.8 - 7, size: r(0.5, 0.9), age: 0, long: r(0.5, 0.75), pull: 80 });
-					}
-				}
-				paw.lap = lap;
-			});
-		};
-
 		// The water runs down and gathers under an icon: a drop swells at the lowest edge, lets go and falls.
 		const dripIcons = (dt) => {
 			for (const icon of icons) {
@@ -728,7 +639,6 @@
 
 		const drawSplashes = (dt) => {
 			if (scene.rain) dripIcons(dt);
-			if (dt && scene.rain) splashSteps();
 			for (const s of bits.splash) {
 				s.age += dt;
 				const t = Math.min(1, s.age / s.long), fade = (1 + Math.cos(t * Math.PI)) / 2;
@@ -1027,9 +937,7 @@
 				if (s.melt >= 1 || s.y > 1.03) Object.assign(s, { x: r(0, 1), y: -0.03, vx: 0, vy: 0, hits: 0, rest: 0, on: null, melt: 0, end: r(0.82, 1.2) });
 				if (!(s.rest > 0) && dt) meetIcons(s, wrap(s.x, -0.02, 1.02) * skyW, s.y * skyH, size);
 				const x = wrap(s.x, -0.02, 1.02) * skyW, y = s.y * skyH;
-				// Flakes thin out over the paw prints, so that the walk stays easy to see.
-				const near = Math.min(...steps.map(([a, b]) => Math.hypot(a - x, b - y)));
-				pen.globalAlpha = (dark ? 0.5 : 0.6) * s.z * Math.min(1, Math.max(0, (near - 24) / 50));
+				pen.globalAlpha = (dark ? 0.5 : 0.6) * s.z;
 				pen.beginPath();
 				if (s.melt > 0) {
 					// Melting in the air: the edge softens and the flake grows paler.
@@ -1063,7 +971,6 @@
 			scene = readSymbol(code, wind);
 			setSky();
 			sky.classList.add('ready');
-			trail.dataset.weather = scene.snow ? 'snow' : scene.rain ? 'rain' : scene.fog ? 'fog' : scene.night ? 'night' : '';
 			cancelAnimationFrame(frame);
 			if (!calm.matches) frame = requestAnimationFrame(playSky);
 		};
