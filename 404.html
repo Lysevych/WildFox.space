@@ -198,8 +198,124 @@
 			}
 		}
 
+		/* The weather of the visitor's region, drawn softly behind the page (see the script). Without data the page stays plain. */
+		.weather {
+			position: fixed;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			pointer-events: none;
+			opacity: 0;
+			transition: opacity 2.5s ease;
+		}
+
+		.weather.ready {
+			opacity: 1;
+		}
+
+		/* What the weather leaves on an icon: snow, light or mist (drawn by the script over the picture). */
+		.icon-weather {
+			position: absolute;
+			top: -14px;
+			left: -14px;
+			width: calc(100% + 28px);
+			pointer-events: none;
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			.icon-weather {
+				transition: scale 0.45s cubic-bezier(0.34, 1.5, 0.64, 1);
+			}
+
+			.tooltip-container:has(.visible) .icon-weather {
+				scale: 1.08;
+			}
+		}
+
+		@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+			.tooltip-container:hover .icon-weather {
+				scale: 1.08;
+			}
+		}
+
+		/* The paw prints follow the weather: faint in the snow, wet in the rain, warm, moonlit or lost in the mist. */
+		.trail .print {
+			display: none;
+		}
+
+		/* The paw stays as it always is; the snow gives way around it: a soft slope, shaded at the upper left and lit on the far side. */
+		.trail[data-weather="snow"] .print {
+			display: inline;
+			transform-origin: 500px 500px;
+			transform: rotate(calc(-1 * var(--a)));
+		}
+
+		.print use {
+			stroke: currentColor;
+			stroke-width: 540px;
+			stroke-linejoin: round;
+			transform-origin: 500px 500px;
+			transform: rotate(var(--a));
+		}
+
+		.press-light {
+			flood-color: #ffffff;
+			flood-opacity: 0.37;
+		}
+
+		.press-shade {
+			flood-color: #000000;
+			flood-opacity: 0.06;
+		}
+
+		.trail[data-weather="rain"] {
+			color: #939393;
+		}
+
+		.trail[data-weather="sun"] {
+			color: #c0934a;
+		}
+
+		.trail[data-weather="night"] {
+			color: #6b6b6b;
+		}
+
+		.trail[data-weather="fog"] {
+			color: rgba(133, 133, 133, 0.4);
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			.trail[data-weather="rain"] svg {
+				animation-name: print-wet;
+			}
+		}
+
+		/* The rain washes a print away sooner. */
+		@keyframes print-wet {
+			0% { opacity: 0; scale: 1.3; animation-timing-function: ease-in; }
+			2.5% { opacity: 1; scale: 0.92; animation-timing-function: ease-out; }
+			5%, 12% { opacity: 1; scale: 1; animation-timing-function: ease-in-out; }
+			32%, 100% { opacity: 0; scale: 1; }
+		}
+
 		/* Dark look, when the device asks for it. */
 		@media (prefers-color-scheme: dark) {
+			html {
+				--dark: 1;
+			}
+
+			.trail[data-weather="night"] {
+				color: #c6c6c6;
+			}
+
+			.press-light {
+				flood-opacity: 0.036;
+			}
+
+			.press-shade {
+				flood-opacity: 0.21;
+			}
+
 			body {
 				background: #1c1c1c;
 			}
@@ -216,6 +332,8 @@
 </head>
 
 <body>
+	<canvas class="weather" aria-hidden="true"></canvas>
+
 
 	<main class="image-box">
 		<svg class="main-image" viewBox="0 0 1000 472" role="img" aria-label="Page not found on WildFox.space">
@@ -225,6 +343,7 @@
 					<stop offset="1" stop-color="#666666" />
 				</linearGradient>
 				<path id="paw" d="M 644 83 C 642 83 640 83 638 84 C 567 96 528 175 522 244 C 514 306 540 387 607 401 C 616 402 626 402 636 399 C 715 371 751 273 739 192 C 736 140 698 83 644 83 Z M 342 87 C 297 88 263 134 256 178 C 241 265 279 373 366 401 C 374 402 383 403 391 401 C 450 391 475 323 472 267 C 471 194 434 110 361 89 C 354 87 348 87 342 87 Z M 837 333 C 760 338 707 418 700 492 C 690 545 717 617 776 621 C 858 620 914 529 916 451 C 921 399 892 336 837 333 Z M 166 351 C 133 351 101 371 91 405 C 62 497 119 614 213 633 C 252 640 287 609 297 572 C 317 491 275 398 203 361 C 192 354 179 351 166 351 Z M 509 516 C 446 516 381 550 339 600 C 295 658 258 726 244 800 C 226 853 266 914 320 915 C 386 917 443 870 508 866 C 563 857 613 887 663 907 C 705 926 764 919 786 871 C 803 823 778 771 757 728 C 714 659 669 585 599 542 C 572 524 541 516 509 516 Z" />
+				<filter id="press" x="-140%" y="-140%" width="380%" height="380%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="-64" dy="-86" /><feGaussianBlur stdDeviation="155" result="near" /><feFlood class="press-shade" /><feComposite in2="near" operator="in" result="shade" /><feOffset in="SourceAlpha" dx="76" dy="102" /><feGaussianBlur stdDeviation="145" result="far" /><feFlood class="press-light" /><feComposite in2="far" operator="in" result="light" /><feMerge><feMergeNode in="shade" /><feMergeNode in="light" /></feMerge></filter>
 			</defs>
 			<g fill="none" stroke="url(#grey)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
 				<path d="M 218 75 L 64 304 H 291 M 218 204 V 397" />
@@ -303,12 +422,676 @@
 				const turn = 2 * Math.PI * y / length;
 				const x = swing * Math.sin(turn) + (i % 2 ? 1 : -1) * size * 0.38;
 				const angle = 180 - Math.atan(swing * Math.cos(turn) * 2 * Math.PI / length) * 180 / Math.PI;
-				return `<svg viewBox="0 0 1000 1000" width="${size}" height="${size}" style="--i:${i};left:${x - size / 2}px;top:${start + y - size / 2}px;rotate:${angle}deg"><use href="#paw" /></svg>`;
+				return `<svg viewBox="0 0 1000 1000" width="${size}" height="${size}" style="--i:${i};--a:${angle}deg;left:${x - size / 2}px;top:${start + y - size / 2}px;rotate:${angle}deg"><g class="print" filter="url(#press)"><use href="#paw" /></g><use href="#paw" /></svg>`;
 			}).join('');
 			tooltipContainer.style.setProperty('--steps', count);
 		};
 		drawTrail();
 		window.addEventListener('resize', drawTrail);
+
+		// Weather behind the page: the weather now in the main city of the visitor's time zone (NOAA), which a GitHub Action saves twice an hour.
+		const sky = document.querySelector('.weather');
+		const pen = sky.getContext('2d');
+		const calm = matchMedia('(prefers-reduced-motion: reduce)');
+		let scene = null;
+		let bits = {};
+		let skyW = 0, skyH = 0, dark = false, frame = 0, last = 0, clock = 0, steps = [];
+
+		// "heavysnowshowers_day" and the like become a few simple amounts.
+		const readSymbol = (code, wind) => {
+			const heavy = /^heavy/.test(code) ? 1.8 : /^light/.test(code) ? 0.5 : 1;
+			const sleet = /sleet/.test(code);
+			return {
+				night: /_night$/.test(code),
+				clear: /^clearsky/.test(code) ? 1 : /^fair/.test(code) ? 0.8 : /^partlycloudy|showers/.test(code) ? 0.45 : 0,
+				clouds: /^clearsky/.test(code) ? 0 : /^fair/.test(code) ? 3 : /^partlycloudy|showers/.test(code) ? 6 : 10,
+				rain: /rain/.test(code) ? heavy : sleet ? heavy * 0.5 : 0,
+				snow: /snow/.test(code) ? heavy : sleet ? heavy * 0.5 : 0,
+				fog: /^fog/.test(code),
+				thunder: /thunder/.test(code),
+				wind: Math.min(wind, 15)
+			};
+		};
+
+		const many = (n, make) => Array.from({ length: Math.round(n) }, make);
+		const r = (a, b) => a + Math.random() * (b - a);
+
+		// One soft round puff, drawn once and stretched for every cloud and fog bank.
+		const puff = document.createElement('canvas');
+		const paintPuff = () => {
+			puff.width = puff.height = 256;
+			const p = puff.getContext('2d');
+			const g = p.createRadialGradient(128, 128, 0, 128, 128, 128);
+			const c = dark ? '180,180,180' : '132,132,132';
+			for (let i = 0; i <= 8; i++) g.addColorStop(i / 8, `rgba(${c},${(Math.cos(i / 8 * Math.PI) + 1) / 2})`);
+			p.fillStyle = g;
+			p.fillRect(0, 0, 256, 256);
+		};
+
+		const setSky = () => {
+			if (!scene) return;
+			const ratio = Math.min(devicePixelRatio || 1, 2);
+			skyW = innerWidth;
+			skyH = innerHeight;
+			sky.width = skyW * ratio;
+			sky.height = skyH * ratio;
+			pen.setTransform(ratio, 0, 0, ratio, 0, 0);
+			dark = getComputedStyle(document.documentElement).getPropertyValue('--dark').trim() === '1';
+			paintPuff();
+			const room = Math.min(2, Math.max(0.5, skyW * skyH / 900000));
+			const big = Math.max(420, Math.min(900, skyW * 0.6));
+			bits = {
+				clouds: many(scene.clouds, () => ({ x: r(-0.3, 1.1), y: r(-0.12, 0.34), w: big * r(0.7, 1.3), v: r(0.5, 1.2), a: r(0.5, 1) })),
+				// White snow on the lower icons needs a greyer sky behind it on a light page.
+				low: many(scene.snow && !dark ? 5 : 0, (_, i) => ({ x: i * 0.28 - 0.3, y: r(0.62, 0.82), w: big * r(0.9, 1.4), v: r(0.5, 1), a: r(0.6, 1) })),
+				fog: many(scene.fog ? 9 : 0, (_, i) => ({ x: r(-0.5, 0.8), y: i / 8, w: big * r(1.4, 2.2), v: r(-1, 1), a: r(0.6, 1) })),
+				rain: many(scene.rain * 170 * room, () => ({ x: r(-0.2, 1), y: r(0, 1), z: 0.25 + 0.75 * r(0, 1) ** 1.6 })), // most drops are far away: small, faint and slow
+				splash: [],
+				flash: null,
+				calm: 2, // seconds until the next lightning
+				snow: many(scene.snow * 90 * room, () => ({ x: r(0, 1), y: r(0, 1), z: r(0.35, 1), p: r(0, 6.3), end: r(0.82, 1.2), melt: 0 })),
+				stars: many(scene.night ? scene.clear * 90 * room : 0, () => ({ x: r(0, 1), y: r(0, 0.85), z: r(0.5, 1.2), p: r(0, 6.3) }))
+			};
+			steps = [...trail.children].map(s => [trail.offsetLeft + parseFloat(s.style.left) + s.clientWidth / 2, trail.offsetTop + parseFloat(s.style.top) + s.clientHeight / 2]);
+			setIcons();
+			drawSky(0);
+		};
+
+		// The icons feel the weather too. Each one gets a small canvas that keeps to the shape of its picture.
+		const icons = [...document.querySelectorAll('.bottom-image')].map(img => {
+			const top = document.createElement('canvas');
+			top.className = 'icon-weather';
+			top.setAttribute('aria-hidden', 'true');
+			img.after(top);
+			return { img, top, ink: top.getContext('2d'), mask: document.createElement('canvas'), snow: document.createElement('canvas') };
+		});
+
+		const setIcons = () => {
+			const ratio = Math.min(devicePixelRatio || 1, 2);
+			for (const icon of icons) {
+				const w = icon.img.offsetWidth, h = icon.img.offsetHeight;
+				if (!w || !h || !icon.img.complete) {
+					icon.w = 0;
+					icon.img.addEventListener('load', setSky, { once: true });
+					continue;
+				}
+				icon.w = w;
+				icon.h = h;
+				for (const c of [icon.top, icon.mask, icon.snow]) {
+					c.width = Math.round((w + 28) * ratio);
+					c.height = Math.round((h + 28) * ratio);
+					c.getContext('2d').scale(ratio, ratio);
+				}
+				icon.mask.getContext('2d').drawImage(icon.img, 14, 14, w, h);
+				icon.now = [];
+				icon.drip = null;
+				if (scene.snow) startIconSnow(icon, calm.matches ? 1 : 0.35);
+			}
+		};
+
+		// The height of the snow is kept for every half pixel of an icon: the most it can hold, what lies there now, and what the landed flakes will make of it.
+		const startIconSnow = (icon, part) => {
+			const { w, img } = icon;
+			const a = r(0, 6), b = r(0, 6);
+			const full = Math.min(1.3, 0.8 + scene.snow * 0.3) * Math.min(8, w * 0.085);
+			icon.most = many(w * 2 + 4, (_, i) => {
+				const x = 13 + i / 2;
+				const part = (x - 14) / w; // it thins out at the sides, behind the ear and before the tail
+				const edge = Math.min(1, Math.max(0, Math.min(part - 0.07, 0.93 - part, Math.abs(part - 0.475), Math.abs(part - 0.65)) / 0.13));
+				return full * Math.sqrt(1 - (1 - edge) ** 2) * (0.8 + 0.13 * Math.sin(x * 0.17 + a) + 0.07 * Math.sin(x * 0.33 + b));
+			});
+			icon.now = icon.most.map(v => v * part);
+			icon.goal = [...icon.now];
+			icon.grows = 0;
+			layIconSnow(icon);
+		};
+
+		// A landed flake becomes a low, wide mound: the more snow is missing there, the more it adds, so that no pits are left.
+		const addIconSnow = (icon, x, size) => {
+			const wide = icon.w * 0.16;
+			icon.goal = icon.goal.map((v, i) => v + (icon.most[i] - v) * size * 0.11 * Math.exp(-(((13 + i / 2 - x) / wide) ** 2) / 2));
+			icon.grows = 4;
+		};
+
+		// The top edge of the fox from left to right, as parts of the picture's height: snow and rain find its ear, snout and tail.
+		const crest = [0.5, 0.372, 0.319, 0.28, 0.249, 0.223, 0.201, 0.182, 0.164, 0.15, 0.137, 0.126, 0.114, 0.106, 0.1, 0.097, 0.104, 0.103, 0.093, 0.096, 0.215, 0.23, 0.247, 0.264, 0.281, 0.294, 0.3, 0.303, 0.309, 0.138, 0.119, 0.126, 0.138, 0.151, 0.167, 0.183, 0.203, 0.226, 0.251, 0.282, 0.321, 0.377, 0.5];
+		const crestAt = (part) => {
+			const at = Math.min(41.999, Math.max(0, (part - 0.08) * 50)), i = Math.floor(at);
+			return crest[i] + (crest[i + 1] - crest[i]) * (at - i);
+		};
+
+		// The head, the snout and the tail are separate: nothing stretches from one to another over the gap.
+		const ledge = (x, left, width) => {
+			const ends = [0.09, 0.475, 0.65, 0.91].map(part => left + part * width);
+			const i = x < ends[1] ? 0 : x < ends[2] ? 1 : 2;
+			return [ends[i], ends[i + 1]];
+		};
+
+		// The outline of an icon in the window: a circle or a box with round corners. The sun and moon pictures have an empty edge.
+		const outline = (icon) => {
+			const { left, top, width, height } = icon.box;
+			const rim = width * 0.082; // the empty edge of the picture
+			const curve = width / 2 - rim;
+			return { left, top, width, height, rim, curve };
+		};
+
+		// Where a flake or a raindrop meets an icon: the distance to its edge and the direction away from it. Snow that already lies there counts.
+		const touchIcon = (icon, x, y) => {
+			const { left, top, width, height, rim, curve } = outline(icon);
+			if (x < left + rim - 8 || x > left + width - rim + 8 || y < top + rim - 24 || y > top + height - rim + 8) return null;
+			const halfW = width / 2, halfH = height / 2;
+			const snow = icon.now[Math.round((x - left) * icon.w / width * 2 + 2)] || 0;
+			const dx = x - left - halfW, dy = y - top - halfH + (y < top + halfH ? snow : 0);
+			const cx = Math.abs(dx) - halfW + rim + curve, cy = Math.abs(dy) - halfH + rim + curve;
+			if (y < top + halfH && Math.abs(dx) < halfW - rim) {
+				const part = (x - left) / width;
+				const slope = (crestAt(part + 0.02) - crestAt(part - 0.02)) / 0.04, flat = 1 / Math.hypot(slope, 1);
+				return { gap: (top + crestAt(part) * height - snow - y) * flat, nx: slope * flat, ny: -flat };
+			}
+			const long = Math.hypot(Math.max(cx, 0), Math.max(cy, 0));
+			const gap = long + Math.min(Math.max(cx, cy), 0) - curve;
+			const nx = long ? Math.max(cx, 0) / long : cx > cy ? 1 : 0, ny = long ? Math.max(cy, 0) / long : cx > cy ? 0 : 1;
+			return { gap, nx: nx * Math.sign(dx), ny: ny * Math.sign(dy) };
+		};
+
+		// The top of the snow on an icon, at this place across the window.
+		const snowTop = (icon, x) => {
+			const { left, top, width } = outline(icon);
+			return top + crestAt((x - left) / width) * width - (icon.now[Math.round((x - left) * icon.w / width * 2 + 2)] || 0);
+		};
+
+		// A landed flake does not vanish: it stretches along the surface, ever wider and thinner, until it is the snow itself.
+		const spreadFlake = (s, size) => {
+			const { left, width } = s.on.box;
+			const t = 1 - s.rest / 5, m = t * t * (3 - 2 * t), k = Math.min(1, m * 3);
+			const x = left + s.at * width;
+			const wide = size + (Math.min(width * 0.27, size * 7) - size) * m;
+			const lift = size * 0.6 * (1 - k), high = 1.6 * size * size / wide * (1 - m * m);
+			const [low, end] = ledge(x, left, width);
+			const from = dark ? 237 : 160, to = dark ? 226 : 252, tone = Math.round(from + (to - from) * m);
+			const middle = snowTop(s.on, x), edge = []; // still round when it lands, then it follows the slope
+			for (let i = 0; i <= 24; i++) {
+				const u = -Math.cos(i / 24 * Math.PI), at = x + u * wide;
+				if (at < low || at > end) continue;
+				const round = Math.sqrt(1 - u * u), y = middle + (snowTop(s.on, at) - middle) * k;
+				edge.push([at, y - lift - (high - lift) * round ** (1 + 1.5 * m), y - lift + size * round * (1 - k) + k]);
+			}
+			const start = (dark ? 0.5 : 0.6) * s.z * s.pale;
+			pen.globalAlpha = start + (1 - start) * m;
+			pen.fillStyle = `rgb(${tone},${tone},${tone})`;
+			pen.beginPath();
+			for (const [at, y] of edge) pen.lineTo(at, y);
+			for (const [at, , y] of edge.reverse()) pen.lineTo(at, y);
+			pen.fill();
+			pen.fillStyle = dark ? '#ededed' : '#a0a0a0';
+		};
+
+		// Flakes stay where an icon is flat enough, and softly bounce off its sides.
+		const meetIcons = (s, x, y, size) => {
+			for (const icon of icons) {
+				if (!icon.w) continue;
+				const hit = touchIcon(icon, x, y);
+				if (!hit || hit.gap > size * 0.6 || hit.gap < -9) continue; // deeper means that it started behind the icon
+				s.hits = (s.hits || 0) + 1;
+				if (hit.ny < -0.62 || s.hits > 12) {
+					s.rest = 5;
+					s.on = hit.ny < -0.62 ? icon : null;
+					if (s.on) {
+						s.at = (x - icon.box.left) / icon.box.width;
+						s.pale = 1 - s.melt;
+						addIconSnow(icon, 14 + s.at * icon.w, size);
+					}
+					return;
+				}
+				const out = size * 0.6 - hit.gap;
+				s.x += hit.nx * out / skyW;
+				s.y += hit.ny * out / skyH;
+				s.vx = hit.nx * 20;
+				s.vy = hit.ny * 20;
+				return;
+			}
+		};
+
+		// A raindrop ends where it hits an icon: a few tiny drops fly off, away from the surface, and a thin film of water spreads over a flat top.
+		const splashIcons = (d, x, y, fall, slant) => {
+			for (let back = fall; back >= 0; back -= 4) {
+				const px = x - back * slant, py = y - back;
+				for (const icon of icons) {
+					const hit = icon.w && touchIcon(icon, px, py);
+					if (!hit || hit.gap > 0 || hit.gap < -6) continue; // deeper means that it was already behind the icon
+					d.stop = [px, py];
+					const flat = hit.ny < -0.62;
+					for (let i = Math.round(r(0.6, 1.4) + d.z * 2.4); i--;) {
+						const force = r(0.35, 1) * (0.55 + 0.6 * d.z), off = 82 * force, along = r(-58, 58) * force;
+						bits.splash.push({ x: px, y: py, vx: hit.nx * off - hit.ny * along, vy: hit.ny * off + hit.nx * along + (flat ? 0 : 70), size: r(0.35, 0.6) + 0.35 * d.z * r(0, 1), age: 0, long: r(0.4, 0.65), pull: 330 });
+					}
+					if (flat) bits.splash.push({ x: px, icon, age: 0, long: 0.5 + 0.6 * d.z });
+					return;
+				}
+			}
+		};
+
+		// On wet ground a few light drops fly from under every paw at the moment it lands.
+		const splashSteps = () => {
+			[...trail.children].forEach((paw, i) => {
+				const walk = paw.getAnimations()[0];
+				if (!walk || !steps[i]) return;
+				const { delay, duration } = walk.effect.getTiming();
+				const now = (walk.currentTime - delay) / duration - 0.025; // the paw touches the ground at 2.5 %
+				const lap = Math.floor(now);
+				if (lap >= 0 && lap !== paw.lap && now - lap < 0.03) {
+					const [x, y] = steps[i], size = paw.clientWidth;
+					for (let n = Math.round(r(3, 5)); n--;) {
+						const a = r(-3, -0.14), off = r(24, 52); // mostly up and to the sides, never an even ring
+						bits.splash.push({ x: x + Math.cos(a) * size * 0.42, y: y + Math.sin(a) * size * 0.36, vx: Math.cos(a) * off, vy: Math.sin(a) * off * 0.8 - 18, size: r(0.6, 1.15), age: 0, long: r(0.5, 0.75), pull: 190 });
+					}
+				}
+				paw.lap = lap;
+			});
+		};
+
+		// The water runs down and gathers under an icon: a drop swells at the lowest edge, lets go and falls.
+		const dripIcons = (dt) => {
+			for (const icon of icons) {
+				if (!icon.w) continue;
+				const { left, top, width, height, rim, curve } = outline(icon);
+				const half = width / 2 - rim;
+				if (!icon.drip) {
+					const at = r(-0.12, 0.12); // as a part of the half width
+					icon.drip = { at, age: -r(0.3, 3) / scene.rain, grow: r(1.2, 2.2), size: r(1.2, 1.8), fall: 0, v: 0 };
+				}
+				const d = icon.drip;
+				if ((d.age += dt) < 0) continue;
+				const x = left + width / 2 + d.at * half;
+				const side = Math.max(0, Math.abs(d.at) * half - half + curve);
+				const edge = top + height - rim - curve + Math.sqrt(curve * curve - side * side);
+				const full = Math.min(1, d.age / d.grow), size = d.size * Math.sqrt(full);
+				if (full === 1) {
+					d.v += 620 * dt;
+					d.fall += d.v * dt;
+				}
+				const y = edge + size * (0.2 + 0.9 * full) + d.fall, tail = size * (1.2 + full) + d.v * 0.03;
+				pen.globalAlpha = 0.6 * Math.max(0, 1 - d.fall / 130);
+				pen.beginPath();
+				pen.arc(x, y, size, 0, Math.PI);
+				pen.quadraticCurveTo(x - size, y - size * 0.8, x, y - tail);
+				pen.quadraticCurveTo(x + size, y - size * 0.8, x + size, y);
+				pen.fill();
+				if (d.fall > 130) icon.drip = null;
+			}
+		};
+
+		const drawSplashes = (dt) => {
+			if (scene.rain) dripIcons(dt);
+			if (dt && scene.rain) splashSteps();
+			for (const s of bits.splash) {
+				s.age += dt;
+				const t = Math.min(1, s.age / s.long), fade = (1 + Math.cos(t * Math.PI)) / 2;
+				if (s.icon) {
+					// The film is thickest in the middle and thins out to nothing at both ends.
+					const { left, width } = outline(s.icon);
+					const [low, end] = ledge(s.x, left, width);
+					const wide = 2 + 9 * Math.sin(t * Math.PI / 2);
+					pen.globalAlpha = 0.4 * fade;
+					pen.beginPath();
+					for (let i = -8; i <= 8; i++) {
+						const x = Math.min(end, Math.max(low, s.x + i / 8 * wide));
+						pen.lineTo(x, snowTop(s.icon, x) - 0.9 * Math.cos(i / 16 * Math.PI) ** 2);
+					}
+					for (let i = 8; i >= -8; i--) {
+						const x = Math.min(end, Math.max(low, s.x + i / 8 * wide));
+						pen.lineTo(x, snowTop(s.icon, x) + 0.5);
+					}
+					pen.fill();
+				} else {
+					// A clear drop: a small round head and a thin tail that points back along its flight.
+					s.vy += s.pull * dt;
+					s.x += s.vx * dt;
+					s.y += s.vy * dt;
+					if (s.vy > 0 && icons.some(icon => icon.w && (touchIcon(icon, s.x, s.y) || { gap: 1 }).gap < 0)) s.age = s.long; // it has fallen back onto an icon
+					const a = Math.atan2(s.vy, s.vx), tail = s.size * 2.2 + Math.hypot(s.vx, s.vy) * 0.05;
+					pen.globalAlpha = 0.5 * fade;
+					pen.beginPath();
+					pen.arc(s.x, s.y, s.size, a - 1.57, a + 1.57);
+					pen.lineTo(s.x - Math.cos(a) * tail, s.y - Math.sin(a) * tail);
+					pen.fill();
+				}
+			}
+			bits.splash = bits.splash.filter(s => s.age < s.long);
+		};
+
+		// Snow lies on top of the picture: its shape lifted unevenly, without the shape itself, so nothing is covered.
+		const heap = document.createElement('canvas');
+		const layIconSnow = (icon) => {
+			const { w, h, img, snow, mask, now } = icon;
+			const W = w + 28, H = h + 28;
+			const p = snow.getContext('2d');
+			p.globalCompositeOperation = 'source-over';
+			p.clearRect(0, 0, W, H);
+			const lay = (color, extra) => {
+				heap.width = snow.width;
+				heap.height = snow.height;
+				const q = heap.getContext('2d');
+				const cell = snow.width / W;
+				q.scale(cell, cell);
+				for (let i = 0; i < now.length; i++) {
+					const x = 13 + i / 2, up = now[i] + extra;
+					// Several heights, so that no gap is left over a thin tip such as the moon's.
+					for (const part of [0.2, 0.4, 0.6, 0.8, 1]) q.drawImage(mask, x * cell, 0, cell / 2, mask.height, x, -up * part, 0.55, H);
+				}
+				q.globalCompositeOperation = 'source-in';
+				q.fillStyle = color;
+				q.fillRect(0, 0, W, H);
+				p.drawImage(heap, 0, 0, W, H);
+			};
+			// On a light page white snow needs a thin grey edge to be seen.
+			if (!dark) lay('#e3e3e3', 0.8);
+			lay(dark ? '#e2e2e2' : '#fcfcfc', 0);
+			p.globalCompositeOperation = 'destination-out';
+			p.drawImage(mask, 0, 0, W, H);
+			{
+				// Snow stays on the top of the fox.
+				const lower = p.createLinearGradient(0, 14 + h * 0.3, 0, 14 + h * 0.38);
+				lower.addColorStop(0, 'rgba(0,0,0,0)');
+				lower.addColorStop(1, 'rgba(0,0,0,1)');
+				p.fillStyle = lower;
+				p.fillRect(0, 14 + h * 0.3, W, H);
+			}
+		};
+
+		const drawIcons = (dt) => {
+			for (const icon of icons) {
+				if (!icon.w) continue;
+				const { w, h, ink, img } = icon;
+				const sun = /sun\./.test(img.src), moon = /moon\./.test(img.src);
+				ink.clearRect(0, 0, w + 28, h + 28);
+				const breath = 1 + 0.12 * Math.sin(clock * 0.6);
+
+				if (scene.clear && !scene.night && !moon) {
+					const c = dark ? '255,190,95' : '255,186,70';
+					const strength = scene.clear * (sun ? 0.75 : 0.42) * breath;
+					const light = ink.createRadialGradient(14 + w * 0.15, 14, 0, 14 + w * 0.15, 14, w * (sun ? 1.5 : 1.1));
+					light.addColorStop(0, `rgba(${c},${strength})`);
+					light.addColorStop(1, `rgba(${c},${sun ? strength * 0.4 : 0})`);
+					ink.fillStyle = light;
+					ink.fillRect(0, 0, w + 28, h + 28);
+				}
+				if (scene.night) {
+					ink.fillStyle = moon ? `rgba(218,218,218,${scene.clear * 0.6 * breath})` : dark ? 'rgba(33,33,33,0.35)' : 'rgba(63,63,63,0.28)';
+					ink.fillRect(0, 0, w + 28, h + 28);
+				}
+				if (scene.fog) {
+					const mist = ink.createLinearGradient(0, h + 14, 0, 14);
+					const c = dark ? '44,44,44' : '235,235,235';
+					const high = 0.5 + 0.12 * Math.sin(clock * 0.35 + img.offsetLeft + w);
+					mist.addColorStop(0, `rgba(${c},0.75)`);
+					mist.addColorStop(high, `rgba(${c},0.5)`);
+					mist.addColorStop(1, `rgba(${c},0.12)`);
+					ink.fillStyle = mist;
+					ink.fillRect(0, 0, w + 28, h + 28);
+				}
+				ink.globalCompositeOperation = 'destination-in';
+				ink.drawImage(icon.mask, 0, 0, w + 28, h + 28);
+				ink.globalCompositeOperation = 'source-over';
+
+				if (scene.snow) {
+					// The snow gathers only from the flakes that land.
+					if (icon.grows > 0) {
+						icon.grows -= dt;
+						icon.wait = (icon.wait || 0) + dt;
+						if (icon.wait > 0.12 || icon.grows <= 0) {
+							const part = icon.grows <= 0 ? 1 : 0.08;
+							icon.wait = 0;
+							icon.now = icon.now.map((v, i) => v + (icon.goal[i] - v) * part);
+							layIconSnow(icon);
+						}
+					}
+					ink.drawImage(icon.snow, 0, 0, w + 28, h + 28);
+				}
+			}
+		};
+
+		const wrap = (v, low, high) => ((v - low) % (high - low) + (high - low)) % (high - low) + low;
+
+		// One crooked line from a to b: every piece is broken in the middle again and again, each time by less.
+		const crooked = (a, b, sway) => {
+			let line = [a, b];
+			for (let n = 0; n < 6; n++, sway *= 0.54) {
+				line = line.flatMap((p, i) => {
+					const q = line[i + 1];
+					if (!q) return [p];
+					const off = r(-sway, sway), long = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, at = r(0.4, 0.6);
+					return [p, [p[0] + (q[0] - p[0]) * at - (q[1] - p[1]) / long * off, p[1] + (q[1] - p[1]) * at + (q[0] - p[0]) / long * off]];
+				});
+			}
+			return line;
+		};
+
+		const makeBolt = () => {
+			// It strikes beside the logo, on either side.
+			const x = skyW * (r(0, 1) < 0.5 ? r(0.08, 0.26) : r(0.7, 0.9)), high = skyH * r(0.42, 0.66);
+			const main = crooked([x, -10], [x + r(-0.22, 0.22) * high, high], high * 0.1);
+			const lines = [{ line: main, wide: 1.9, from: 0 }];
+			for (let n = Math.round(r(3, 6)); n--;) {
+				const at = Math.floor(r(0.18, 0.8) * main.length), [bx, by] = main[at], far = high * r(0.12, 0.34) * (1.15 - at / main.length);
+				const turn = r(0.35, 0.95) * (r(0, 1) < 0.5 ? -1 : 1);
+				const line = crooked([bx, by], [bx + Math.sin(turn) * far, by + Math.cos(turn) * far], far * 0.12);
+				lines.push({ line, wide: r(0.6, 1), from: at / main.length });
+			}
+			return { x, lines };
+		};
+
+		// Lightning comes seldom: a bolt grows down, shines, shines once more, weaker, and dies away. Sometimes only the clouds light up.
+		// It is thin and there are never more than two soft flashes in a row, so that nothing on the page flickers.
+		const drawLightning = (dt) => {
+			if (!bits.flash) {
+				if (!dt || (bits.calm -= dt) > 0) return;
+				bits.flash = { age: 0, ...makeBolt() };
+				if (r(0, 1) < 0.3 && bits.seen) bits.flash.lines = [];
+				bits.seen = true;
+			}
+			const f = bits.flash, t = f.age += dt;
+			const light = t < 0.1 ? t / 0.1 : t < 0.3 ? 1 - 0.6 * Math.sin((t - 0.1) / 0.2 * Math.PI / 2) : t < 0.38 ? 0.4 + 0.35 * (t - 0.3) / 0.08 : 0.75 * Math.exp(-(t - 0.38) * 3.6);
+			if (t > 1.7) {
+				bits.flash = null;
+				bits.calm = r(5, 12);
+				return;
+			}
+			const glow = pen.createRadialGradient(f.x, skyH * 0.05, 0, f.x, skyH * 0.05, Math.max(skyW * 0.45, skyH * 0.6));
+			const c = dark ? '225,225,225' : '255,255,255', much = (dark ? 0.2 : 0.46) * light;
+			for (let i = 0; i <= 6; i++) glow.addColorStop(i / 6, `rgba(${c},${much * (1 + Math.cos(i / 6 * Math.PI)) / 2})`);
+			pen.globalAlpha = 1;
+			pen.fillStyle = glow;
+			pen.fillRect(0, 0, skyW, skyH);
+			const grown = Math.min(1, t / 0.1);
+			pen.strokeStyle = '#ffffff';
+			pen.lineJoin = pen.lineCap = 'round';
+			for (const { line, wide, from } of f.lines) {
+				const shown = Math.floor(line.length * Math.min(1, (grown - from) / (1 - from)));
+				if (shown < 2) continue;
+				// A soft halo first, then the bright core, which gets thinner on its way.
+				for (const [w, a] of [[11, 0.05], [5.5, 0.1], [2.8, 0.2]]) {
+					pen.globalAlpha = a * light * (dark ? 0.8 : 1.6);
+					pen.lineWidth = wide * w * 0.6;
+					pen.beginPath();
+					for (const [x, y] of line.slice(0, shown)) pen.lineTo(x, y);
+					pen.stroke();
+				}
+				pen.globalAlpha = light * (from ? 0.7 : 1);
+				for (let i = 0; i < shown - 1; i += 4) {
+					pen.lineWidth = wide * (1 - 0.7 * i / line.length);
+					pen.beginPath();
+					for (const [x, y] of line.slice(i, Math.min(shown, i + 5))) pen.lineTo(x, y);
+					pen.stroke();
+				}
+			}
+		};
+
+		const drawSky = (dt) => {
+			clock += dt;
+			pen.clearRect(0, 0, skyW, skyH);
+			const long = Math.hypot(skyW, skyH);
+
+			// The light: a warm sun at the upper left by day, a deeper grey by night or under clouds.
+			const wash = pen.createLinearGradient(0, 0, 0, skyH);
+			const tint = scene.night ? (dark ? '90,90,90' : '136,136,136') : (dark ? '138,138,138' : '143,143,143');
+			const depth = scene.thunder ? (dark ? 0.12 : 0.42) : scene.night ? 0.24 : scene.clear ? 0.1 : 0.17;
+			wash.addColorStop(0, `rgba(${tint},${depth})`);
+			wash.addColorStop(1, `rgba(${tint},${depth * (!dark && scene.snow ? 0.9 : !dark && scene.thunder ? 0.45 : 0.15)})`);
+			pen.fillStyle = wash;
+			pen.fillRect(0, 0, skyW, skyH);
+			if (scene.clear && !scene.night) {
+				const sun = pen.createRadialGradient(skyW * 0.12, 0, 0, skyW * 0.12, 0, long * 0.75);
+				const strength = scene.clear * (dark ? 0.2 : 0.42) * (1 + 0.06 * Math.sin(clock * 0.5));
+				const c = dark ? '255,196,110' : '255,204,102';
+				sun.addColorStop(0, `rgba(${c},${strength})`);
+				sun.addColorStop(0.45, `rgba(${c},${strength * 0.3})`);
+				sun.addColorStop(1, `rgba(${c},0)`);
+				pen.fillStyle = sun;
+				pen.fillRect(0, 0, skyW, skyH);
+			}
+
+			pen.fillStyle = dark ? '#e6e6e6' : '#717171';
+			for (const s of bits.stars) {
+				pen.globalAlpha = (dark ? 0.55 : 0.4) * (0.7 + 0.3 * Math.sin(clock * 0.8 + s.p));
+				pen.beginPath();
+				pen.arc(s.x * skyW, s.y * skyH, s.z, 0, 6.3);
+				pen.fill();
+			}
+
+			const drift = 3 + scene.wind * 1.2;
+			for (const c of [...bits.clouds, ...bits.low]) {
+				c.x += c.v * drift * dt / skyW;
+				const x = wrap(c.x * skyW, -c.w, skyW + 40);
+				pen.globalAlpha = c.a * (dark ? 0.13 : 0.2);
+				pen.drawImage(puff, x, c.y * skyH - c.w * 0.1, c.w, c.w * 0.42);
+			}
+			for (const f of bits.fog) {
+				f.x += f.v * 7 * dt / skyW;
+				pen.globalAlpha = f.a * (dark ? 0.15 : 0.2);
+				pen.drawImage(puff, wrap(f.x * skyW, -f.w, skyW + 40), f.y * skyH - f.w * 0.13, f.w, f.w * 0.26);
+			}
+
+			if (scene.thunder) drawLightning(dt);
+
+			for (const icon of icons) icon.box = icon.img.getBoundingClientRect();
+			// The wind comes in slow, uneven gusts.
+			const slant = (0.04 + scene.wind * 0.02) * (1 + 0.22 * Math.sin(clock * 0.37) + 0.13 * Math.sin(clock * 0.91 + 1));
+			pen.fillStyle = dark ? '#c4c4c4' : '#757575';
+			for (const d of bits.rain) {
+				const fall = (330 + 560 * d.z) * dt;
+				d.y += fall / skyH;
+				d.x += fall * slant / skyW;
+				const x = wrap(d.x, -0.2, 1.05) * skyW, y = d.y * skyH;
+				const len = 7 + 25 * d.z;
+				if (dt && !d.stop) splashIcons(d, x, y, fall, slant);
+				if (d.y > 1.05 || d.stop && y - len > d.stop[1]) {
+					Object.assign(d, { x: r(-0.2, 1), y: -0.05, stop: null });
+					continue;
+				}
+				// A falling drop is seen as a streak: fullest at its head, thinning out to nothing above.
+				pen.globalAlpha = 0.14 + 0.36 * d.z;
+				pen.beginPath();
+				const [hx, hy] = d.stop || [x, y], thick = (0.25 + 0.45 * d.z) * Math.min(1, (hy - y + len) / len);
+				pen.arc(hx, hy, thick, 0, Math.PI);
+				pen.lineTo(x - len * slant, y - len);
+				pen.fill();
+			}
+			drawSplashes(dt);
+
+			pen.fillStyle = dark ? '#ededed' : '#a0a0a0';
+			for (const s of bits.snow) {
+				const size = 1 + 2.4 * s.z;
+				if (s.rest > 0) {
+					s.rest -= dt;
+					if (s.rest <= 0) s.melt = 1;
+					else if (s.on) {
+						spreadFlake(s, size);
+						continue;
+					} else s.melt += dt / 5;
+				} else {
+					const calmer = Math.exp(-1.5 * dt);
+					s.vx = (s.vx || 0) * calmer;
+					s.vy = (s.vy || 0) * calmer;
+					s.y += (42 * s.z + s.vy) * dt / skyH;
+					s.x += (scene.wind * 3 * s.z + Math.sin(clock * 0.7 + s.p) * 9 + s.vx) * dt / skyW;
+				}
+				// In the air every flake melts at its own height, and one that has bounced off an icon melts sooner.
+				if (!(s.rest > 0)) s.melt = Math.max(s.melt + (s.hits ? dt / 4 : 0), (s.y - s.end) / 0.18 + 1);
+				if (s.melt >= 1 || s.y > 1.03) Object.assign(s, { x: r(0, 1), y: -0.03, vx: 0, vy: 0, hits: 0, rest: 0, on: null, melt: 0, end: r(0.82, 1.2) });
+				if (!(s.rest > 0) && dt) meetIcons(s, wrap(s.x, -0.02, 1.02) * skyW, s.y * skyH, size);
+				const x = wrap(s.x, -0.02, 1.02) * skyW, y = s.y * skyH;
+				// Flakes thin out over the paw prints, so that the walk stays easy to see.
+				const near = Math.min(...steps.map(([a, b]) => Math.hypot(a - x, b - y)));
+				pen.globalAlpha = (dark ? 0.5 : 0.6) * s.z * Math.min(1, Math.max(0, (near - 24) / 50));
+				pen.beginPath();
+				if (s.melt > 0) {
+					// Melting in the air: the edge softens and the flake grows paler.
+					const m = s.melt * s.melt * (3 - 2 * s.melt), wide = size * (1 + 0.5 * m);
+					const soft = pen.createRadialGradient(x, y, wide * (1 - m) * 0.95, x, y, wide);
+					soft.addColorStop(0, dark ? 'rgba(237,237,237,1)' : 'rgba(160,160,160,1)');
+					soft.addColorStop(1, dark ? 'rgba(237,237,237,0)' : 'rgba(160,160,160,0)');
+					pen.globalAlpha *= 1 - m;
+					pen.fillStyle = soft;
+					pen.arc(x, y, wide, 0, 6.3);
+					pen.fill();
+					pen.fillStyle = dark ? '#ededed' : '#a0a0a0';
+					continue;
+				}
+				pen.arc(x, y, size, 0, 6.3);
+				pen.fill();
+			}
+			pen.globalAlpha = 1;
+			drawIcons(dt);
+		};
+
+		// About 30 pictures a second are enough, and the browser stops them in a hidden tab.
+		const playSky = (now) => {
+			frame = requestAnimationFrame(playSky);
+			if (now - last < 30) return;
+			drawSky(Math.min((now - last) / 1000, 0.1));
+			last = now;
+		};
+
+		const showWeather = (code, wind) => {
+			scene = readSymbol(code, wind);
+			setSky();
+			sky.classList.add('ready');
+			trail.dataset.weather = scene.snow ? 'snow' : scene.rain ? 'rain' : scene.fog ? 'fog' : scene.night ? 'night' : scene.clear ? 'sun' : '';
+			cancelAnimationFrame(frame);
+			if (!calm.matches) frame = requestAnimationFrame(playSky);
+		};
+
+		// Is the sun down at this place right now?
+		const isNight = (lat, lon) => {
+			const days = Date.now() / 864e5 - 10957.5;
+			const rad = Math.PI / 180;
+			const g = (357.529 + 0.98560028 * days) * rad;
+			const sun = (280.459 + 0.98564736 * days + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad;
+			const tilt = 23.439 * rad;
+			const height = Math.asin(Math.sin(tilt) * Math.sin(sun));
+			const right = Math.atan2(Math.cos(tilt) * Math.sin(sun), Math.cos(sun));
+			const turn = (280.4606 + 360.9856473 * days + lon) * rad - right;
+			const up = Math.sin(lat * rad) * Math.sin(height) + Math.cos(lat * rad) * Math.cos(height) * Math.cos(turn);
+			return up < Math.sin(-0.833 * rad);
+		};
+
+		const askWeather = async () => {
+			try {
+				const answer = await fetch('https://raw.githubusercontent.com/Lysevych/Lysevych.net/weather/weather.json');
+				if (!answer.ok) return;
+				const { time, zones } = await answer.json();
+				if (Date.now() / 1000 - time > 4 * 3600) return; // too old to be true
+				// The visitor's region is the name of the device's time zone; without a match it is Vilnius.
+				const find = (name) => typeof zones[name] === 'string' ? zones[zones[name]] : zones[name];
+				const [code, wind, lat, lon] = find(Intl.DateTimeFormat().resolvedOptions().timeZone) || find('Europe/Vilnius');
+				showWeather(code + (isNight(lat, lon) ? '_night' : '_day'), wind);
+			} catch { /* no weather: the page stays as it is */ }
+		};
+		askWeather();
+		setInterval(askWeather, 30 * 60 * 1000);
+		window.addEventListener('resize', setSky);
+		matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setSky);
 	</script>
 </body>
 
